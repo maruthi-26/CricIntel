@@ -1,0 +1,55 @@
+{
+  "version": "role-plan-2027.1",
+  "ready_innings": 12,
+  "backup_innings": 6,
+  "ready_recent": 3,
+  "ready_age_days": 730,
+  "backup_age_days": 1461,
+  "phase_balls_min": 24,
+  "min_role_balls": 24,
+  "min_bat_balls_per_innings": 6,
+  "min_bowl_balls_per_spell": 12,
+  "min_pace_overs": 8,
+  "min_spin_overs": 4,
+  "shrinkage_prior_innings": 15,
+  "competition_weights": {
+    "IPL": 1.0,
+    "T20I": 0.85,
+    "SMAT": 0.65
+  },
+  "heavy_spell_count": 3,
+  "allround_heavy_balls": 19,
+  "phase_overs": {
+    "powerplay": 6,
+    "middle": 9,
+    "death": 5
+  },
+  "max_overs": 4,
+  "minimum_reserve": 30,
+  "minimum_squad": 18,
+  "squad_limit": 25,
+  "overseas_limit": 8,
+  "xi_overseas": 4,
+  "minimum_backup_loss": 8,
+  "quality_floor": {
+    "bat": 100,
+    "bowl": 12
+  },
+  "candidate_limit": 10,
+  "per_need": 5,
+  "uncapped_ceiling": 7,
+  "recent_weight": 0.65,
+  "batting_positions": [
+    "opener",
+    "opener",
+    "middle",
+    "middle",
+    "middle",
+    "finisher",
+    "flex",
+    "bowling",
+    "bowling",
+    "bowling",
+    "bowling"
+  ]
+}

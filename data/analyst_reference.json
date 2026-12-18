@@ -1,0 +1,509 @@
+[
+  {
+    "team": "RCB",
+    "date": "2026-12-15",
+    "purse": 1415,
+    "slots": [
+      5,
+      5
+    ],
+    "overseas": [
+      1,
+      1
+    ],
+    "core": "Kohli, Salt, Patidar, Hazlewood, Bhuvneshwar and Tim David",
+    "weaknesses": "Thin backups",
+    "notes": "Bethell and Swapnil Singh released.",
+    "needs": [
+      {
+        "label": "Backup overseas fast bowler for Hazlewood",
+        "rule": "backup",
+        "roles": [
+          "pace"
+        ],
+        "origin": "overseas",
+        "quantity": 1,
+        "player": "R153",
+        "conditional": null
+      },
+      {
+        "label": "Domestic spin depth behind Suyash Sharma",
+        "rule": "backup",
+        "roles": [
+          "spin"
+        ],
+        "origin": "domestic",
+        "quantity": 1,
+        "player": "R161",
+        "conditional": null
+      },
+      {
+        "label": "Indian lower or middle-order batting backup",
+        "rule": "backup",
+        "roles": [
+          "middle",
+          "finisher"
+        ],
+        "origin": "domestic",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      }
+    ]
+  },
+  {
+    "team": "GT",
+    "date": "2026-12-15",
+    "purse": 875,
+    "slots": [
+      3,
+      3
+    ],
+    "overseas": [
+      2,
+      2
+    ],
+    "core": "Gill, Rashid, Rabada, Harshal Patel and Suryansh Shedge",
+    "weaknesses": "Smallest purse. Buttler recovering from hamstring surgery according to the analyst.",
+    "notes": "Harshal Patel and Suryansh Shedge traded in. Shahrukh Khan released.",
+    "needs": [
+      {
+        "label": "Middle-order power hitter",
+        "rule": "lost_role",
+        "roles": [
+          "middle",
+          "spin_hitter"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Overseas fast-bowling backup for Rabada",
+        "rule": "backup",
+        "roles": [
+          "pace"
+        ],
+        "origin": "overseas",
+        "quantity": 1,
+        "player": "R44",
+        "conditional": null
+      }
+    ]
+  },
+  {
+    "team": "MI",
+    "date": "2026-12-15",
+    "purse": 3025,
+    "slots": [
+      9,
+      9
+    ],
+    "overseas": [
+      2,
+      2
+    ],
+    "core": "Rohit, Suryakumar, Tilak, Bumrah and Arshdeep",
+    "weaknesses": "Lost pace and spin depth",
+    "notes": "Arshdeep traded in. Boult, Deepak Chahar, Ghazanfar, Maharaj and Markande released.",
+    "needs": [
+      {
+        "label": "Death and middle-over fast bowling",
+        "rule": "lost_role",
+        "roles": [
+          "death_pace&middle_pace"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Frontline wrist-spin and spin depth",
+        "rule": "lost_role",
+        "roles": [
+          "wrist_spin"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Backup domestic keeper",
+        "rule": "backup",
+        "roles": [
+          "keeper"
+        ],
+        "origin": "domestic",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      }
+    ]
+  },
+  {
+    "team": "PBKS",
+    "date": "2026-12-15",
+    "purse": 2560,
+    "slots": [
+      6,
+      7
+    ],
+    "overseas": [
+      2,
+      3
+    ],
+    "core": "Shreyas Iyer, Hardik Pandya, Chahal, Prabhsimran and Priyansh Arya",
+    "weaknesses": "Frontline pace departures",
+    "notes": "Jansen retirement and ₹700 L restoration confirmed by owner. Arshdeep traded out, Hardik in. Ferguson and Wadhera released. Slots supplied as an unverified range.",
+    "needs": [
+      {
+        "label": "Two frontline fast bowlers",
+        "rule": "lost_role",
+        "roles": [
+          "pace"
+        ],
+        "origin": "any",
+        "quantity": 2,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Backup off-spinner or wrist-spinner",
+        "rule": "backup",
+        "roles": [
+          "off_spin",
+          "wrist_spin"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Middle-order depth",
+        "rule": "lost_role",
+        "roles": [
+          "middle"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      }
+    ]
+  },
+  {
+    "team": "CSK",
+    "date": "2026-12-15",
+    "purse": 3405,
+    "slots": [
+      7,
+      7
+    ],
+    "overseas": [
+      3,
+      3
+    ],
+    "core": "Gaikwad, Samson, Dube, Noor Ahmad and Rahul Chahar",
+    "weaknesses": "Thin proven Indian seam and death-over reliability",
+    "notes": "Purse and places confirmed by owner. Livingstone's retirement is pending confirmation.",
+    "needs": [
+      {
+        "label": "Two experienced Indian seamers for powerplay and death",
+        "rule": "composition",
+        "roles": [
+          "powerplay_pace&death_pace"
+        ],
+        "origin": "domestic",
+        "quantity": 2,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Pace-bowling all-rounder or death-over backup",
+        "rule": "backup",
+        "roles": [
+          "pace_allrounder",
+          "death_pace"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Middle-order power or spin all-round cover if Livingstone retires",
+        "rule": "lost_role",
+        "roles": [
+          "middle",
+          "spin_allrounder"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": "R9"
+      }
+    ]
+  },
+  {
+    "team": "RR",
+    "date": "2026-12-15",
+    "purse": 2705,
+    "slots": [
+      6,
+      6
+    ],
+    "overseas": [
+      3,
+      3
+    ],
+    "core": "Jaiswal, Vaibhav Sooryavanshi, Parag, Jadeja, Bishnoi and Shami",
+    "weaknesses": "Archer and Shami workload concerns. Lower-middle order spin hitting.",
+    "notes": "Shami traded in. Speed and workload are analyst judgments without reviewed tracking.",
+    "needs": [
+      {
+        "label": "Middle-order spin hitter",
+        "rule": "composition",
+        "roles": [
+          "spin_hitter"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "High-pace overseas backup for Archer",
+        "rule": "backup",
+        "roles": [
+          "high_pace"
+        ],
+        "origin": "overseas",
+        "quantity": 1,
+        "player": "R133",
+        "conditional": null
+      },
+      {
+        "label": "Lower-order finisher",
+        "rule": "composition",
+        "roles": [
+          "finisher"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      }
+    ]
+  },
+  {
+    "team": "SRH",
+    "date": "2026-12-15",
+    "purse": 4015,
+    "slots": [
+      7,
+      7
+    ],
+    "overseas": [
+      3,
+      3
+    ],
+    "core": "Abhishek Sharma, Travis Head, Klaasen and Ishan Kishan",
+    "weaknesses": "Cover for Head, domestic wrist-spin and lower-order firepower",
+    "notes": "Natarajan traded in. Analyst lists Head in the retained core.",
+    "needs": [
+      {
+        "label": "Top-order batter or keeper cover for Head",
+        "rule": "backup",
+        "roles": [
+          "opener",
+          "top",
+          "keeper"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": "departure-head",
+        "conditional": null
+      },
+      {
+        "label": "Frontline Indian leg-spinner",
+        "rule": "composition",
+        "roles": [
+          "wrist_spin"
+        ],
+        "origin": "domestic",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Overseas middle or lower-order finisher",
+        "rule": "composition",
+        "roles": [
+          "finisher"
+        ],
+        "origin": "overseas",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      }
+    ]
+  },
+  {
+    "team": "DC",
+    "date": "2026-12-15",
+    "purse": 3950,
+    "slots": [
+      9,
+      9
+    ],
+    "overseas": [
+      4,
+      4
+    ],
+    "core": "Pant, KL Rahul, Axar, Stubbs and Miller",
+    "weaknesses": "Losses across pace, spin and the top order",
+    "notes": "Pant traded in. Kuldeep and Natarajan traded out. Starc, Chameera, Porel and Nitish Rana released.",
+    "needs": [
+      {
+        "label": "Two frontline overseas fast bowlers",
+        "rule": "lost_role",
+        "roles": [
+          "pace"
+        ],
+        "origin": "overseas",
+        "quantity": 2,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Indian pace depth and spin reinforcements",
+        "rule": "composition",
+        "roles": [
+          "pace&spin"
+        ],
+        "origin": "domestic",
+        "quantity": 2,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Top or middle-order replacement for Porel and Nitish Rana",
+        "rule": "lost_role",
+        "roles": [
+          "top",
+          "middle"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      }
+    ]
+  },
+  {
+    "team": "KKR",
+    "date": "2026-12-15",
+    "purse": 4165,
+    "slots": [
+      8,
+      8
+    ],
+    "overseas": [
+      3,
+      3
+    ],
+    "core": "Narine, Varun Chakaravarthy, Rinku Singh, Cameron Green and Harshit Rana",
+    "weaknesses": "Captaincy and pace departures",
+    "notes": "Rahane retirement confirmed by owner. Pathirana, Mustafizur, Akash Deep and Umran Malik lost.",
+    "needs": [
+      {
+        "label": "Experienced captain and middle-order anchor",
+        "rule": "judgment",
+        "roles": [
+          "leadership&anchor"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Overseas and Indian fast bowlers",
+        "rule": "lost_role",
+        "roles": [
+          "pace"
+        ],
+        "origin": "both",
+        "quantity": 2,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Middle-order spin hitter",
+        "rule": "composition",
+        "roles": [
+          "spin_hitter"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      }
+    ]
+  },
+  {
+    "team": "LSG",
+    "date": "2026-12-15",
+    "purse": 5085,
+    "slots": [
+      7,
+      8
+    ],
+    "overseas": [
+      3,
+      3
+    ],
+    "core": "Pooran, Kuldeep Yadav and Sam Curran",
+    "weaknesses": "Opening and frontline pace losses",
+    "notes": "Kuldeep and Curran in. Pant and Shami out. Marsh retirement and ₹340 L restoration confirmed by owner. Avesh Khan and Nortje released. Slot range unverified.",
+    "needs": [
+      {
+        "label": "Top-order opener to replace Marsh",
+        "rule": "lost_role",
+        "roles": [
+          "opener"
+        ],
+        "origin": "any",
+        "quantity": 1,
+        "player": "R86",
+        "conditional": null
+      },
+      {
+        "label": "Two frontline fast bowlers",
+        "rule": "lost_role",
+        "roles": [
+          "pace"
+        ],
+        "origin": "any",
+        "quantity": 2,
+        "player": null,
+        "conditional": null
+      },
+      {
+        "label": "Indian middle-order depth",
+        "rule": "composition",
+        "roles": [
+          "middle"
+        ],
+        "origin": "domestic",
+        "quantity": 1,
+        "player": null,
+        "conditional": null
+      }
+    ]
+  }
+]

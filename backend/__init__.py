@@ -1,0 +1,1 @@
+"""CricIntel local scouting application."""

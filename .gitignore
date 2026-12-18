@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+backend/.env
+.pytest_cache/
+.ruff_cache/
+.local/
+data/raw/
+*.sqlite*
+test-results/
+playwright-report/
+*.log

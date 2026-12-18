@@ -1,0 +1,485 @@
+player_id,roster_name,cricsheet_id,register_name,review,latest_ipl,latest_smat,latest_t20i,origin_source,reported_ipl,archive_ipl,archive_version
+A1,Bevon Jacobs,972f217b,BJ Jacobs,initials or variant + context,,,2026-11-01 New Zealand 1539436,,0,,score-v1-eecc0bff972f013a
+A2,Daryl Mitchell,eade4650,DJ Mitchell,exact + context,2024-05-18 Chennai Super Kings 1426306,,2026-11-01 New Zealand 1539436,,15,15,score-v1-eecc0bff972f013a
+A3,Jake Fraser-McGurk,9b6e1b3f,J Fraser-McGurk,exact + context,2025-04-16 Delhi Capitals 1473469,,2026-11-29 Australia 1528709,,15,15,score-v1-eecc0bff972f013a
+A4,Karun Nair,944533a5,KK Nair,exact + context,2026-05-05 Delhi Capitals 1529291,2026-11-26 Karnataka 1546771,,,86,86,score-v1-eecc0bff972f013a
+A5,Pathum Nissanka,8ee36b18,P Nissanka,exact + context,2026-05-08 Delhi Capitals 1529294,,2026-09-19 Sri Lanka 1496587,,10,10,score-v1-eecc0bff972f013a
+A6,Shimron Hetmyer,48a1d7b7,SO Hetmyer,initials or variant + context,2026-05-09 Rajasthan Royals 1529295,,2026-10-17 West Indies 1529234,,94,94,score-v1-eecc0bff972f013a
+A7,Sineth Jayawardena,e4bf3570,Sineth Jayawardena,exact + context,,,2026-10-13 Sri Lanka 1550710,,,,score-v1-eecc0bff972f013a
+A8,Ben Stokes,e087956b,BA Stokes,exact + context,2023-04-03 Chennai Super Kings 1359480,,2022-11-13 England 1298179,,45,45,score-v1-eecc0bff972f013a
+A9,Deepak Hooda,73ad96ed,DJ Hooda,initials or variant + context,2025-05-25 Chennai Super Kings 1473504,2026-12-02 Baroda 1546791,2023-02-01 India 1348651,,125,125,score-v1-eecc0bff972f013a
+A10,Dian Forrester,23393635,D Forrester,initials or variant + context,,,2026-03-25 South Africa 1491739,,0,,score-v1-eecc0bff972f013a
+A11,Duan Jansen,8dc152d1,D Jansen,initials or variant + context,2023-04-16 Mumbai Indians 1359496,,2026-09-06 South Africa 1549530,,1,1,score-v1-eecc0bff972f013a
+A12,Nathan Smith,05b1aef8,NG Smith,initials or variant + context,,,2026-11-01 New Zealand 1539436,,,,score-v1-eecc0bff972f013a
+A13,Rachin Ravindra,ba5e1069,R Ravindra,exact + context,2025-04-20 Chennai Super Kings 1473475,,2026-03-08 New Zealand 1512773,,18,18,score-v1-eecc0bff972f013a
+A14,Shamar Springer,4175d211,SK Springer,initials or variant + context,,,2026-10-17 West Indies 1529234,,,,score-v1-eecc0bff972f013a
+A15,Wanindu Hasaranga,a97c8ec2,PWH de Silva,exact + context,2025-05-20 Rajasthan Royals 1473500,,2026-09-19 Sri Lanka 1496587,,37,37,score-v1-eecc0bff972f013a
+A16,Connor Esterhuizen,ef9acbcc,C Esterhuizen,exact + context,,,2026-09-06 South Africa 1549530,,0,,score-v1-eecc0bff972f013a
+A17,Kusal Mendis,5d1e7582,BKG Mendis,exact + context,2025-05-30 Gujarat Titans 1473509,,2026-10-13 Sri Lanka 1550710,,1,1,score-v1-eecc0bff972f013a
+A18,Rahul Tripathi,77255a9e,RA Tripathi,initials or variant + context,2025-04-14 Chennai Super Kings 1473467,2026-11-16 Maharashtra 1546689,2023-02-01 India 1348651,,102,100,score-v1-eecc0bff972f013a
+A19,Shai Hope,1fc6ef83,SD Hope,exact + context,2024-05-14 Delhi Capitals 1426302,,2026-10-17 West Indies 1529234,,9,9,score-v1-eecc0bff972f013a
+A20,Akash Deep,0a67aec0,Akash Deep,exact + context,2025-05-22 Lucknow Super Giants 1473502,2023-10-31 Bengal 1383561,,,14,14,score-v1-eecc0bff972f013a
+A21,Anrich Nortje,acdc62f5,A Nortje,exact + context,2026-04-01 Lucknow Super Giants 1527678,,2026-03-01 South Africa 1512769,,49,49,score-v1-eecc0bff972f013a
+A22,Avesh Khan,eef2536f,Avesh Khan,exact + context,2026-05-10 Lucknow Super Giants 1529296,2026-11-26 Madhya Pradesh 1546779,2024-11-10 India 1449302,,83,82,score-v1-eecc0bff972f013a
+A23,Deepak Chahar,23eeb873,DL Chahar,initials or variant + context,2026-05-24 Mumbai Indians 1529312,2026-12-02 Rajasthan 1546792,2023-12-01 India 1389394,,103,103,score-v1-eecc0bff972f013a
+A24,Jaydev Unadkat,1e66c162,JD Unadkat,exact + context,2026-04-11 Sunrisers Hyderabad 1527690,2026-11-26 Saurashtra 1546778,2018-03-18 India 1133823,,116,116,score-v1-eecc0bff972f013a
+A25,Matheesha Pathirana,64839cb3,M Pathirana,initials or variant + context,2026-05-16 Kolkata Knight Riders 1529303,,2026-02-16 Sri Lanka 1512748,,33,33,score-v1-eecc0bff972f013a
+A26,Trent Boult,a818c1be,TA Boult,exact + context,2026-05-02 Mumbai Indians 1529287,,2024-06-17 New Zealand 1415739,,125,124,score-v1-eecc0bff972f013a
+A27,Tushar Deshpande,46a9bea1,TU Deshpande,initials or variant + context,2026-05-29 Rajasthan Royals 1535464,2026-12-02 Mumbai 1546794,2024-07-14 India 1420227,,53,53,score-v1-eecc0bff972f013a
+A28,Allah Mohammad Ghazanfar,9ca68676,AM Ghazanfar,initials or variant + context,2026-05-24 Mumbai Indians 1529312,,,,11,11,score-v1-eecc0bff972f013a
+A29,Arab Gul,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A30,Maheesh Theekshana,f24c6701,M Theekshana,initials or variant + context,2025-05-04 Rajasthan Royals 1473490,,2026-10-11 Sri Lanka 1550709,,38,38,score-v1-eecc0bff972f013a
+A31,Mujeeb Ur Rahman,7d92277a,Mujeeb Ur Rahman,exact + context,2025-03-29 Mumbai Indians 1473446,,,,20,20,score-v1-eecc0bff972f013a
+A32,Himmat Singh,ebcfef83,Himmat Singh,exact + context,2026-05-10 Lucknow Super Giants 1529296,2026-12-02 Delhi 1546793,,,9,9,score-v1-eecc0bff972f013a
+A33,Mahipal Lomror,da934ee8,MK Lomror,initials or variant + context,2024-05-22 Royal Challengers Bengaluru 1426310,2026-12-02 Rajasthan 1546792,,,40,40,score-v1-eecc0bff972f013a
+A34,Nitish Rana,fb2d1dda,N Rana,exact + context,2026-05-08 Delhi Capitals 1529294,2026-12-02 Delhi 1546793,2021-07-29 India 1262760,,129,127,score-v1-eecc0bff972f013a
+A35,Pukhraj Mann,4a9a8c3d,Pukhraj Mann,exact + context,,2026-11-26 Himachal Pradesh 1546780,,,,,score-v1-eecc0bff972f013a
+A36,Sahil Parakh,926c7443,SU Parakh,initials or variant + context,2026-05-24 Delhi Capitals 1529313,2026-11-26 Maharashtra 1546781,,,4,4,score-v1-eecc0bff972f013a
+A37,Shahrukh Khan,7dcb9bc9,M Shahrukh Khan,exact + context,2026-04-30 Gujarat Titans 1529285,2026-11-24 Tamil Nadu 1546758,,,65,64,score-v1-eecc0bff972f013a
+A38,Uday Saharan,09919b95,UP Saharan,initials or variant + context,,2026-12-02 Punjab 1546794,,,,,score-v1-eecc0bff972f013a
+A39,Yash Dhull,dd7e9b3b,YV Dhull,initials or variant + context,2023-05-20 Delhi Capitals 1359541,2026-12-02 Delhi 1546793,,,4,4,score-v1-eecc0bff972f013a
+A40,Khilan Patel,de85a35e,Khilan Patel,exact + context,,2026-11-24 Gujarat 1546767,,,,,score-v1-eecc0bff972f013a
+A41,Krish Bhagat,e48a4814,Krish Bhagat,exact + context,2026-05-02 Mumbai Indians 1529287,2026-12-02 Punjab 1546794,,,3,3,score-v1-eecc0bff972f013a
+A42,M Hemanth Reddy,82eb91c3,M Hemanth Reddy,exact + context,,2026-12-02 Andhra 1546792,,,,,score-v1-eecc0bff972f013a
+A43,Manvanth Kumar,,,unresolved,,,,,0,,score-v1-eecc0bff972f013a
+A44,Nehal Wadhera,d1a60072,N Wadhera,initials or variant + context,2026-05-03 Punjab Kings 1529289,2026-11-26 Himachal Pradesh 1546780,,,44,45,score-v1-eecc0bff972f013a
+A45,Prashant Veer,e148e6bd,PR Veer,initials or variant + context,2026-05-18 Chennai Super Kings 1529306,2026-11-26 Uttar Pradesh 1546774,,,6,6,score-v1-eecc0bff972f013a
+A46,Sukhdeep Singh Bajwa,889e817b,SS Bajwa,initials or variant + context,,2026-12-02 Punjab 1546794,,,,,score-v1-eecc0bff972f013a
+A47,Vikalp Tiwari,16e94e65,Vikalp Tiwari,exact + context,,2026-11-26 Chhattisgarh 1546784,,,,,score-v1-eecc0bff972f013a
+A48,Abishek Porel,ad3b6e95,Abishek Porel,exact + context,2026-05-24 Delhi Capitals 1529313,2026-11-26 Bengal 1546772,,,35,36,score-v1-eecc0bff972f013a
+A49,Bipin Saurabh,4cb5e3d1,Bipin Saurabh,exact + context,,2026-11-26 Bihar 1546777,,,,,score-v1-eecc0bff972f013a
+A50,Mohammed Azharuddeen,4ae89f36,Mohammed Azharuddeen,exact + context,,2026-12-02 Keralam 1546791,,,0,,score-v1-eecc0bff972f013a
+A51,Ravi Singh,548516a6,Ravi Singh,exact + context,2026-05-17 Rajasthan Royals 1529305,2026-11-26 Railways 1546776,,,1,1,score-v1-eecc0bff972f013a
+A52,SDNV Prasad,5b7c8d40,SDNV Prasad,exact + context,,2026-12-02 Andhra 1546792,,,,,score-v1-eecc0bff972f013a
+A53,Siddharth Joon,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A54,Tejasvi Dahiya,f12fe2a1,T Dahiya,initials or variant + context,2026-05-24 Kolkata Knight Riders 1529313,2026-12-02 Delhi 1546793,,,2,2,score-v1-eecc0bff972f013a
+A55,Yash Dalal,0dc5fa25,Yashvardhan Dalal,initials or variant + context,,2026-11-26 Haryana 1546775,,,,,score-v1-eecc0bff972f013a
+A56,Abhilash Shetty,6b3fb8f8,Abhilash Shetty,exact + context,,2026-11-22 Karnataka 1546737,,,,,score-v1-eecc0bff972f013a
+A57,Mohammed Izhar,6a0fd443,Mohammed Izhar,exact + context,,2026-11-16 Bihar 1546682,,,,,score-v1-eecc0bff972f013a
+A58,Money Grewal,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A59,Naman Tiwari,,,unresolved,,,,,0,,score-v1-eecc0bff972f013a
+A60,Onkar Tarmale,,,unresolved,,,,,0,,score-v1-eecc0bff972f013a
+A61,Pratyush Kumar,87657dc6,Pratyush Kumar,exact + context,,2026-11-24 Jharkhand 1546757,,,,,score-v1-eecc0bff972f013a
+A62,Raj Limbani,04d1cdd2,R Limbani,initials or variant + context,,2026-12-02 Baroda 1546791,,,,,score-v1-eecc0bff972f013a
+A63,Satyanarayana Raju,,,unresolved,,,,,2,,score-v1-eecc0bff972f013a
+A64,Badal Rawat,5b437ef5,Badal Rawat,exact + context,,2026-11-26 Puducherry 1546779,,,,,score-v1-eecc0bff972f013a
+A65,Bailapudi Yeswanth,13343b2e,B Yeswanth,initials or variant + context,,2026-12-02 Andhra 1546792,,,,,score-v1-eecc0bff972f013a
+A66,Gurdeep Singh Sodhi,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A67,Kartik Chadha,a0b59259,K Chadha,initials or variant + context,,2026-11-22 Punjab 1546741,,,,,score-v1-eecc0bff972f013a
+A68,Kumar Kartikeya,f6d8a7ab,K Kartikeya,initials or variant + context,2025-05-01 Rajasthan Royals 1473487,2026-11-26 Madhya Pradesh 1546779,,,16,16,score-v1-eecc0bff972f013a
+A69,Mayank Markande,a9fd84fb,M Markande,exact + context,2026-04-12 Mumbai Indians 1527693,2023-11-06 Punjab 1383568,2019-02-24 India 1168247,,40,40,score-v1-eecc0bff972f013a
+A70,Satvik Deswal,,,unresolved,,,,,0,,score-v1-eecc0bff972f013a
+A71,Shivam Shukla,4de4c0e9,Shivam Shukla,exact + context,,2026-11-26 Madhya Pradesh 1546779,,,0,,score-v1-eecc0bff972f013a
+A72,Dan Lawrence,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A73,James Coles,9c643d7b,JM Coles,initials or variant + context,,,2026-12-02 England 1528710,,,,score-v1-eecc0bff972f013a
+A74,Keemo Paul,75224f22,KMA Paul,exact + context,2019-05-10 Delhi Capitals 1181767,,2026-10-17 West Indies 1529234,,8,8,score-v1-eecc0bff972f013a
+A75,Michael Bracewell,e38bce7a,MG Bracewell,initials or variant + context,2023-05-21 Royal Challengers Bangalore 1359544,,2026-11-01 New Zealand 1539436,,5,5,score-v1-eecc0bff972f013a
+A76,Nikhil Chaudhary,1f84183a,Nikhil Chaudhary,exact + context,,2019-11-27 Punjab 1205859,2026-12-02 Australia 1528710,,,,score-v1-eecc0bff972f013a
+A77,Tom Curran,e86754b2,TK Curran,exact + context,2021-10-10 Delhi Capitals 1254114,,2021-07-18 England 1239541,,13,13,score-v1-eecc0bff972f013a
+A78,Wiaan Mulder,c96f6ac5,PWA Mulder,exact + context,2025-03-30 Sunrisers Hyderabad 1473447,,2026-03-25 South Africa 1491739,,1,1,score-v1-eecc0bff972f013a
+A79,Will Sutherland,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A80,Kuldeep Sen,2e78f685,KR Sen,exact + context,2024-04-16 Rajasthan Royals 1426269,2023-10-23 Tamil Nadu 1383522,,,12,12,score-v1-eecc0bff972f013a
+A81,Mahli Beardman,b5a12740,M Beardman,initials or variant + context,,,2026-01-29 Australia 1519636,,,,score-v1-eecc0bff972f013a
+A82,Riley Meredith,64775749,RP Meredith,exact + context,2023-04-30 Mumbai Indians 1359516,,2026-12-02 Australia 1528710,,18,18,score-v1-eecc0bff972f013a
+A83,Shamar Joseph,97290faf,S Joseph,initials or variant + context,2024-04-14 Lucknow Super Giants 1426266,,2026-10-17 West Indies 1529234,,1,1,score-v1-eecc0bff972f013a
+A84,Shivam Mavi,c38d3503,Shivam Mavi,exact + context,2022-05-07 Kolkata Knight Riders 1304099,2026-11-24 Uttar Pradesh 1546754,2023-02-01 India 1348651,,32,32,score-v1-eecc0bff972f013a
+A85,Sonny Baker,78c12883,S Baker,initials or variant + context,,,2026-09-19 England 1496587,,,,score-v1-eecc0bff972f013a
+A86,Spencer Johnson,83c3e8e3,SH Johnson,initials or variant + context,2026-05-21 Chennai Super Kings 1529309,,2026-12-02 Australia 1528710,,12,12,score-v1-eecc0bff972f013a
+A87,Umran Malik,81c08fa3,Umran Malik,exact + context,2024-03-27 Sunrisers Hyderabad 1422126,2026-11-14 Jammu & Kashmir 1546666,2023-02-01 India 1348651,,26,26,score-v1-eecc0bff972f013a
+A88,Aaryavir Sehwag,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A89,Abhinav Manohar,0890552f,A Manohar,exact + context,2025-05-25 Sunrisers Hyderabad 1473505,2026-11-24 Karnataka 1546756,,,27,27,score-v1-eecc0bff972f013a
+A90,Ashwin Hebbar,b11d8647,Ashwin Hebbar,exact + context,,2026-12-02 Andhra 1546792,,,0,,score-v1-eecc0bff972f013a
+A91,Atharva Taide,1ac746c8,Atharva Taide,exact + context,2025-05-19 Sunrisers Hyderabad 1473499,2026-12-02 Vidarbha 1546793,,,10,10,score-v1-eecc0bff972f013a
+A92,Balasubramaniam Sachin,248dec76,B Sachin,initials or variant + context,,2026-11-26 Tamil Nadu 1546778,,,,,score-v1-eecc0bff972f013a
+A93,Kodimela Himateja,7bdcc4d2,KM Himateja,initials or variant + context,,2026-11-26 Hyderabad (India) 1546785,,,,,score-v1-eecc0bff972f013a
+A94,Shikhar Mohan,fbfa9af0,SS Mohan,initials or variant + context,,2026-11-26 Jharkhand 1546773,,,,,score-v1-eecc0bff972f013a
+A95,Vihaan Malhotra,ab302ce2,VM Malhotra,initials or variant + context,,2026-11-26 Punjab 1546777,,,0,,score-v1-eecc0bff972f013a
+A96,Emanjot Singh Chahal,1a4900b4,Emanjot Singh Chahal,exact + context,,2026-12-02 Punjab 1546794,,,0,,score-v1-eecc0bff972f013a
+A97,Karan Lal,72147266,Karan Lal,exact + context,,2026-11-26 Bengal 1546772,,,,,score-v1-eecc0bff972f013a
+A98,Mangesh Yadav,721906a8,Mangesh Yadav,exact + context,,2026-11-26 Madhya Pradesh 1546779,,,0,,score-v1-eecc0bff972f013a
+A99,Md Kounain Quraishi,26d4bd85,Md Kounain Quraishi,exact + context,,2026-11-26 Jharkhand 1546773,,,,,score-v1-eecc0bff972f013a
+A100,Nachiket Bhute,5f06c5a8,NN Bhute,exact + context,,2026-12-02 Vidarbha 1546793,,,,,score-v1-eecc0bff972f013a
+A101,Samant Jakhar,ec181c76,SD Jakhar,initials or variant + context,,2026-11-26 Haryana 1546775,,,,,score-v1-eecc0bff972f013a
+A102,Sanvir Singh,b0f2baf4,Sanvir Singh,exact + context,2024-05-21 Sunrisers Hyderabad 1426309,2026-11-30 Punjab 1546787,,,6,6,score-v1-eecc0bff972f013a
+A103,Yudhvir Singh,4885bbe6,Yudhvir Singh,exact + context,2025-05-20 Rajasthan Royals 1473500,2026-11-20 Jammu & Kashmir 1546721,,,9,9,score-v1-eecc0bff972f013a
+A104,Andries Gous,d1305df0,AGS Gous,initials or variant + context,,,2026-02-10 United States of America 1512730,,,,score-v1-eecc0bff972f013a
+A105,Aryan Juyal,5f2732f7,Aryan Juyal,exact + context,,2026-11-26 Uttar Pradesh 1546774,,,0,,score-v1-eecc0bff972f013a
+A106,Harvansh Pangalia,75a16532,HS Pangalia,initials or variant + context,,2026-11-26 Saurashtra 1546778,,,,,score-v1-eecc0bff972f013a
+A107,Harvik Desai,9c86350f,H Desai,initials or variant + context,,2026-11-26 Saurashtra 1546778,,,0,,score-v1-eecc0bff972f013a
+A108,Kunal Chandela,d38c03d4,Kunal Chandela,exact + context,,2026-11-26 Uttarakhand 1546783,,,,,score-v1-eecc0bff972f013a
+A109,Kunal Singh Rathore,e3851766,KS Rathore,initials or variant + context,2025-05-04 Rajasthan Royals 1473490,2026-12-02 Rajasthan 1546792,,,1,1,score-v1-eecc0bff972f013a
+A110,Robin Minz,bafd0398,R Minz,initials or variant + context,2026-05-02 Mumbai Indians 1529287,2026-11-16 Jharkhand 1546678,,,4,4,score-v1-eecc0bff972f013a
+A111,Ruchit Ahir,a24c3894,R Ahir,initials or variant + context,,2026-11-26 Saurashtra 1546778,,,0,,score-v1-eecc0bff972f013a
+A112,Chetan Sakariya,2cdce1be,C Sakariya,exact + context,2025-04-26 Kolkata Knight Riders 1473481,2026-11-26 Saurashtra 1546778,2021-07-29 India 1262760,,20,20,score-v1-eecc0bff972f013a
+A113,Harsh Raj,18582dcd,Harsh Raj,exact + context,,2026-11-24 Jharkhand 1546757,,,,,score-v1-eecc0bff972f013a
+A114,Ishant Sharma,5bb1a1c4,I Sharma,exact + context,2025-05-02 Gujarat Titans 1473488,2026-11-30 Delhi 1546790,2013-10-10 India 647247,,117,117,score-v1-eecc0bff972f013a
+A115,M Nidheesh,96513a65,MD Nidheesh,initials or variant + context,,2026-12-02 Keralam 1546791,,,0,,score-v1-eecc0bff972f013a
+A116,Rishabh Rajput,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A117,Safvan Patel,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A118,Simarjeet Singh,30df8c66,Simarjeet Singh,exact + context,2025-04-06 Sunrisers Hyderabad 1473457,2026-12-02 Delhi 1546793,,,14,14,score-v1-eecc0bff972f013a
+A119,Vivek Shelar,386a79ff,Vivek Shelar,exact + context,,2026-11-26 Maharashtra 1546781,,,,,score-v1-eecc0bff972f013a
+A120,Amit Kumar,d0487eb9,Amit Kumar,exact + context,,2026-11-26 Jharkhand 1546773,,,0,,score-v1-eecc0bff972f013a
+A121,Jhathavedh Subramanyan,eb19d010,J Subramanyan,initials or variant + context,,2026-11-26 Tamil Nadu 1546778,,,0,,score-v1-eecc0bff972f013a
+A122,Karthik B Nair,3dc70ddd,Karthik B Nair,exact + context,,2026-12-02 Keralam 1546791,,,,,score-v1-eecc0bff972f013a
+A123,Mohit Rathee,9a5f2863,Mohit Rathee,exact + context,2023-04-09 Punjab Kings 1359488,,,,1,1,score-v1-eecc0bff972f013a
+A124,Rahul Bhutra,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A125,Rohan Bhutra,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A126,Vignesh Puthur,1e030637,V Puthur,initials or variant + context,2025-04-23 Mumbai Indians 1473478,2026-11-22 Keralam 1546744,,,5,5,score-v1-eecc0bff972f013a
+A127,Vishal Nishad,,,unresolved,,,,,0,,score-v1-eecc0bff972f013a
+A128,Daniel Sams,caf69bf7,DR Sams,exact + context,2022-05-21 Mumbai Indians 1304115,,2022-10-09 Australia 1317486,,17,16,score-v1-eecc0bff972f013a
+A129,David Wiese,aa8d28ae,D Wiese,exact + context,2023-04-29 Kolkata Knight Riders 1359513,,2024-06-15 Namibia 1415734,,19,18,score-v1-eecc0bff972f013a
+A130,Matthew Forde,83d17bbc,MW Forde,initials or variant + context,,,2026-10-06 West Indies 1529230,,,,score-v1-eecc0bff972f013a
+A131,Mohammad Nabi,62af8546,Mohammad Nabi,exact + context,2024-04-30 Mumbai Indians 1426286,,,,24,24,score-v1-eecc0bff972f013a
+A132,Nqobani Mokoena,201facae,N Mokoena,exact + context,,,2026-09-06 South Africa 1549530,,,,score-v1-eecc0bff972f013a
+A133,Roston Chase,3feda4fa,RL Chase,exact + context,,,2026-10-17 West Indies 1529234,,,,score-v1-eecc0bff972f013a
+A134,Adam Milne,350bb1b1,AF Milne,exact + context,2026-05-17 Rajasthan Royals 1529305,,2026-11-01 New Zealand 1539436,,11,11,score-v1-eecc0bff972f013a
+A135,Blessing Muzarabani,449f4e3c,B Muzarabani,exact + context,2026-04-02 Kolkata Knight Riders 1527679,,2026-09-06 Zimbabwe 1549530,,2,2,score-v1-eecc0bff972f013a
+A136,Dilshan Madushanka,de7d833e,D Madushanka,initials or variant + context,2026-04-21 Sunrisers Hyderabad 1529274,,2026-09-19 Sri Lanka 1496587,,1,1,score-v1-eecc0bff972f013a
+A137,Fazalhaq Farooqi,e9c7f0d0,Fazalhaq Farooqi,exact + context,2025-05-18 Rajasthan Royals 1473497,,,,12,12,score-v1-eecc0bff972f013a
+A138,Gerald Coetzee,3204c99f,G Coetzee,exact + context,2025-05-30 Gujarat Titans 1473509,,2026-03-25 South Africa 1491739,,14,14,score-v1-eecc0bff972f013a
+A139,Ottneil Baartman,6b9eb501,OEG Baartman,initials or variant + context,,,2026-03-25 South Africa 1491739,,,,score-v1-eecc0bff972f013a
+A140,Umesh Yadav,cc1e8c68,UT Yadav,exact + context,2024-05-10 Gujarat Titans 1426297,2026-12-02 Punjab 1546794,2022-10-04 India 1327508,,148,148,score-v1-eecc0bff972f013a
+A141,Will O'Rourke,cb9b8664,W O'Rourke,initials or variant + context,2025-05-27 Lucknow Super Giants 1473507,,2025-07-24 New Zealand 1478870,,3,3,score-v1-eecc0bff972f013a
+A142,Ajay Mandal,31ee319e,Ajay Mandal,exact + context,,2026-11-26 Chhattisgarh 1546784,,,0,,score-v1-eecc0bff972f013a
+A143,Aman Mokhade,e2f3201a,AR Mokhade,initials or variant + context,,2026-12-02 Vidarbha 1546793,,,,,score-v1-eecc0bff972f013a
+A144,Ankit Kumar,9765545f,Ankit Kumar,exact + context,,2026-11-26 Haryana 1546775,,,,,score-v1-eecc0bff972f013a
+A145,Anmolpreet Singh,1399b39c,Anmolpreet Singh,exact + context,2024-05-02 Sunrisers Hyderabad 1426288,2026-12-02 Punjab 1546794,,,9,9,score-v1-eecc0bff972f013a
+A146,Jay Jain,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A147,Manan Vohra,c03e2850,M Vohra,exact + context,2023-05-03 Lucknow Super Giants 1359519,2026-11-26 Chandigarh 1546773,,,56,56,score-v1-eecc0bff972f013a
+A148,Paul Walter,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A149,Rahul Kumar,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A150,Arjun Rajput,ba87f6ab,Arjun Rajput,exact + context,,2026-11-16 Punjab 1546685,,,,,score-v1-eecc0bff972f013a
+A151,Ayush Vartak,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A152,Deepesh Devendran,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A153,Kartik Yadav,3f906330,Kartik Yadav,exact + context,,2026-11-26 Uttar Pradesh 1546774,,,,,score-v1-eecc0bff972f013a
+A154,Mohit Ulva,f301c88c,MM Ulva,initials or variant + context,,2026-11-26 Saurashtra 1546778,,,,,score-v1-eecc0bff972f013a
+A155,R S Ambrish,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A156,Tripuresh Singh,3c29632a,Tripuresh Singh,exact + context,,2026-11-24 Madhya Pradesh 1546764,,,,,score-v1-eecc0bff972f013a
+A157,Varun Bisht,c489ef5c,V Bisht,initials or variant + context,,2026-12-02 Vidarbha 1546793,,,,,score-v1-eecc0bff972f013a
+A158,Abhishek Pathak,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A159,Aditya Raval,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A160,Ashish Siwach,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A161,Athish SR,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A162,Dinesh Bana,224fe44d,DB Bana,initials or variant + context,,2026-11-22 Haryana 1546740,,,,,score-v1-eecc0bff972f013a
+A163,Hardik Tamore,3082eac3,Hardik Tamore,exact + context,,2026-11-26 Mumbai 1546783,,,,,score-v1-eecc0bff972f013a
+A164,Rituraj Sharma,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A165,Tushar Raheja,cd649e47,Tushar Raheja,exact + context,,2026-11-26 Tamil Nadu 1546778,,,,,score-v1-eecc0bff972f013a
+A166,Jakeem Pollard,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A167,KM Asif,798cc28e,KM Asif,exact + context,2023-05-14 Rajasthan Royals 1359534,2026-12-02 Keralam 1546791,,,7,7,score-v1-eecc0bff972f013a
+A168,Kuldip Yadav,030f3089,K Yadav,initials or variant + context,2023-05-07 Rajasthan Royals 1359526,2026-11-26 Mizoram 1546774,,,3,3,score-v1-eecc0bff972f013a
+A169,Navpreet Singh,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A170,Pranav Ragavendra,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A171,Sahil Bhaskar,2098d644,SR Bhaskar,initials or variant + context,,2026-11-16 Punjab 1546685,,,,,score-v1-eecc0bff972f013a
+A172,Sayan Ghosh,d4b8ea98,Sayan Ghosh,exact + context,,2026-11-26 Bengal 1546772,,,0,,score-v1-eecc0bff972f013a
+A173,Tom Balkin,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A174,Aniket Rahal,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A175,Jassinder Singh,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A176,Jikku Bright,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A177,Jishan Adil,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A178,Khairullah Nikmal,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A179,Mayur Patel,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A180,Ramesh Kumar,,,unresolved,,,,,0,,score-v1-eecc0bff972f013a
+A181,Tejpreet Singh,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A182,Chris Green,19b9f399,CJ Green,exact + context,2020-10-16 Kolkata Knight Riders 1216526,,2023-12-01 Australia 1389394,,1,1,score-v1-eecc0bff972f013a
+A183,Dunith Wellalage,736123bb,DN Wellalage,initials or variant + context,,,2026-10-09 Sri Lanka 1550708,,,,score-v1-eecc0bff972f013a
+A184,Eathan Bosch,28d6c44d,E Bosch,exact + context,,,2026-09-06 South Africa 1549530,,,,score-v1-eecc0bff972f013a
+A185,Jason Smith,91cd48e0,JF Smith,exact + context,,,2026-03-25 South Africa 1491739,,,,score-v1-eecc0bff972f013a
+A186,Zak Foulkes,30f92334,ZGF Foulkes,initials or variant + context,,,2026-03-25 New Zealand 1491739,,0,,score-v1-eecc0bff972f013a
+A187,Billy Stanlake,6834d1f2,B Stanlake,exact + context,2018-04-22 Sunrisers Hyderabad 1136580,,2026-11-27 Australia 1528708,,6,6,score-v1-eecc0bff972f013a
+A188,Dushmantha Chameera,327b58d3,PVD Chameera,exact + context,2026-04-27 Delhi Capitals 1529282,,2026-10-09 Sri Lanka 1550708,,20,21,score-v1-eecc0bff972f013a
+A189,Kwena Maphaka,107c26fb,KT Maphaka,exact + context,2025-05-20 Rajasthan Royals 1473500,,2026-09-06 South Africa 1549530,,4,4,score-v1-eecc0bff972f013a
+A190,Lizaad Williams,a1d95bd8,LB Williams,initials or variant + context,2024-04-29 Delhi Capitals 1426285,,2025-11-01 South Africa 1501897,,2,2,score-v1-eecc0bff972f013a
+A191,Matthew Fisher,7068c81e,MJ Fisher,initials or variant + context,,,2026-10-30 New Zealand 1539435,,,,score-v1-eecc0bff972f013a
+A192,Aarya Desai,8053c798,Aarya Desai,exact + context,,2026-11-26 Gujarat 1546786,,,0,,score-v1-eecc0bff972f013a
+A193,Adarsh Singh,fe04825d,Adarsh Singh,exact + context,,2026-11-26 Uttar Pradesh 1546774,,,,,score-v1-eecc0bff972f013a
+A194,Danish Malewar,9e6032fa,DV Malewar,initials or variant + context,2026-04-23 Mumbai Indians 1529276,2026-12-02 Vidarbha 1546793,,,2,2,score-v1-eecc0bff972f013a
+A195,Parth Choudhary,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A196,Rohan Kunnummal,a6004ded,Rohan Kunnummal,exact + context,,2026-12-02 Keralam 1546791,,,,,score-v1-eecc0bff972f013a
+A197,Sachin Yadav,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A198,Salman Nizar,47ff3985,Salman Nizar,exact + context,,2026-12-02 Keralam 1546791,,,,,score-v1-eecc0bff972f013a
+A199,Yajas Sharma,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A200,Aman Bhadoriya,1760e2c7,AB Bhadoriya,initials or variant + context,,2022-10-22 Madhya Pradesh 1333033,,,,,score-v1-eecc0bff972f013a
+A201,Arjun Azad,05f904a0,Arjun Azad,exact + context,,2026-11-26 Chandigarh 1546773,,,,,score-v1-eecc0bff972f013a
+A202,Aryaman Singh,29d8f4f5,Aryaman Singh,exact + context,,2026-11-26 Himachal Pradesh 1546780,,,,,score-v1-eecc0bff972f013a
+A203,Maxwell Swaminathan,1a310194,M Swaminathan,initials or variant + context,,2026-11-26 Mumbai 1546783,,,,,score-v1-eecc0bff972f013a
+A204,Pugazhendi Akash,37185bd8,P Akash,initials or variant + context,,2026-11-26 Puducherry 1546779,,,,,score-v1-eecc0bff972f013a
+A205,Ritik Tada,21b7d47e,Ritik Tada,exact + context,,2026-11-26 Madhya Pradesh 1546779,,,,,score-v1-eecc0bff972f013a
+A206,Sunny Sandhu,59de09fb,Sunny Sandhu,exact + context,,2026-11-26 Tamil Nadu 1546778,,,,,score-v1-eecc0bff972f013a
+A207,Yash Kadam,9caa1cad,YD Kadam,initials or variant + context,,2026-12-02 Vidarbha 1546793,,,,,score-v1-eecc0bff972f013a
+A208,Anshuman Hooda,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A209,Arbind Rai,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A210,Atif Mushtaq,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A211,Ishant Bhardwaj,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A212,JJ Basson,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A213,Rakshan Readdi,adee5bbd,Rakshan Readdi,exact + context,,2026-11-26 Hyderabad (India) 1546785,,,,,score-v1-eecc0bff972f013a
+A214,Vidwath Kaverappa,d4d929b0,V Kaverappa,initials or variant + context,2024-05-09 Punjab Kings 1426296,2026-11-26 Karnataka 1546771,,,1,1,score-v1-eecc0bff972f013a
+A215,Vijay Kumar,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A216,Blair Tickner,48ad3373,BM Tickner,initials or variant + context,,,2026-11-01 New Zealand 1539436,,,,score-v1-eecc0bff972f013a
+A217,Jayden Seales,ded9ff1e,JNT Seales,exact + context,,,2026-01-29 West Indies 1477610,,,,score-v1-eecc0bff972f013a
+A218,Matthew Potts,894b2d25,MJ Potts,initials or variant + context,,,2025-06-06 England 1448346,,,,score-v1-eecc0bff972f013a
+A219,Reece Topley,8db7f47f,RJW Topley,initials or variant + context,2025-06-01 Mumbai Indians 1473510,,2024-11-09 England 1433373,,6,6,score-v1-eecc0bff972f013a
+A220,Richard Gleeson,402f8494,RJ Gleeson,exact + context,2025-05-30 Mumbai Indians 1473509,,2022-09-30 England 1327233,,3,3,score-v1-eecc0bff972f013a
+A221,Anirudh Singh,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A222,Anmol Sharma,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A223,Matthew de Villiers,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A224,Musaif Ajaz,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A225,Rahul Raj Namala,34aee48b,RR Namala,initials or variant + context,,2026-11-26 Uttarakhand 1546783,,,,,score-v1-eecc0bff972f013a
+A226,Atharva Ankolekar,d6cd318e,Atharva Ankolekar,exact + context,,2026-12-02 Mumbai 1546794,,,0,,score-v1-eecc0bff972f013a
+A227,Daksh Kamra,,,unresolved,,,,,0,,score-v1-eecc0bff972f013a
+A228,Dev Lakra,e41832f1,Dev Lakra,exact + context,,2023-11-04 Delhi 1383566,,,,,score-v1-eecc0bff972f013a
+A229,Eden Apple Tom,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A230,Jordan Thompson,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A231,Madhav Singh Pathania,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A232,Sairaj Patil,79b35258,Sairaj Patil,exact + context,,2026-11-30 Mumbai 1546789,,,,,score-v1-eecc0bff972f013a
+A233,Swapnil Singh,983f2f61,Swapnil Singh,exact + context,2024-05-22 Royal Challengers Bengaluru 1426310,2022-10-20 Uttarakhand 1333017,,,14,14,score-v1-eecc0bff972f013a
+A234,Divansh Rawat,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A235,Ganesh Suthar,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A236,Jitender Rana,773340d5,Jitender Rana,exact + context,,2026-11-20 Himachal Pradesh 1546727,,,,,score-v1-eecc0bff972f013a
+A237,Lalit Yadav,e0c30d35,LM Yadav,exact + context,,2026-11-26 Odisha 1546785,,,,,score-v1-eecc0bff972f013a
+A238,Manit Jasrotia,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A239,Parush Mandal,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A240,Dheeraj Kumar,ca81c65c,M Dheeraj Kumar,initials or variant + context,,2023-10-17 Andhra 1383460,,,,,score-v1-eecc0bff972f013a
+A241,S Sooraj Varma,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A242,Shubham Khajuria,d8a90827,Shubham Khajuria,exact + context,,2026-11-26 Jammu & Kashmir 1546775,,,,,score-v1-eecc0bff972f013a
+A243,Sumeir Zaveri,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A244,Yash Bhatia,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A245,Aman Khan,378daa89,Aman Hakim Khan,exact + context,2023-05-20 Delhi Capitals 1359541,2026-11-26 Puducherry 1546779,,,12,12,score-v1-eecc0bff972f013a
+A246,Atit Sheth,4312e8f9,A Sheth,initials or variant + context,,2026-12-02 Baroda 1546791,,,,,score-v1-eecc0bff972f013a
+A247,Chiragvir Dhindsa,48b74711,CS Dhindsa,initials or variant + context,,2026-11-26 Chandigarh 1546773,,,,,score-v1-eecc0bff972f013a
+A248,Hrithik Shokeen,0c9652b0,HR Shokeen,initials or variant + context,2023-05-24 Mumbai Indians 1370351,2023-10-23 Delhi 1383522,,,13,13,score-v1-eecc0bff972f013a
+A249,Mayank Rawat,2b801189,Mayank Rawat,exact + context,2026-04-16 Mumbai Indians 1529267,2026-11-24 Delhi 1546758,,,1,1,score-v1-eecc0bff972f013a
+A250,Praveen Dubey,ed5a5510,P Dubey,initials or variant + context,2025-05-24 Punjab Kings 1485779,2026-11-24 Karnataka 1546756,,,5,5,score-v1-eecc0bff972f013a
+A251,Tanush Kotian,5724e517,Tanush Kotian,exact + context,2024-04-13 Rajasthan Royals 1426265,2024-12-15 Mumbai 1446107,,,1,1,score-v1-eecc0bff972f013a
+A252,Yuvraj Chaudhary,1730e08e,Yuvraj Chaudhary,exact + context,,2026-11-26 Uttarakhand 1546783,,,0,,score-v1-eecc0bff972f013a
+A253,Ajay Yadav,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A254,Gideon Peters,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A255,Harsh Tanna,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A256,Irfan Umair,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A257,Sayed Irfan Aftab,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A258,Sunil Kumar,a8b0d073,SR Kumar,initials or variant + context,,2026-11-26 Jammu & Kashmir 1546775,,,,,score-v1-eecc0bff972f013a
+A259,Divyansh Joshi,989006c5,D Joshi,initials or variant + context,,2026-11-24 Uttar Pradesh 1546754,,,,,score-v1-eecc0bff972f013a
+A260,Kartik Siddhu,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A261,R Rajkumar,bf944ed9,R Rajkumar,exact + context,,2026-11-26 Tamil Nadu 1546778,,,,,score-v1-eecc0bff972f013a
+A262,Rajandeep Singh,9813ef6c,Rajandeep Singh,exact + context,,2026-11-24 Jharkhand 1546757,,,,,score-v1-eecc0bff972f013a
+A263,Sammar Gajjar,ba19f1be,S Gajjar,initials or variant + context,,2026-11-26 Saurashtra 1546778,,,,,score-v1-eecc0bff972f013a
+A264,Shubhang Hegde,4fc7fc34,S Hegde,initials or variant + context,,2023-10-25 Karnataka 1383539,,,,,score-v1-eecc0bff972f013a
+A265,Vanshaj Sharma,c99b9c89,VY Sharma,initials or variant + context,,2026-11-26 Jammu & Kashmir 1546775,,,,,score-v1-eecc0bff972f013a
+A266,Yash Dabas,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A267,Amshi de Silva,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A268,Aryan Pandey,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A269,Ashwanth Valthapa,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A270,Harsh Tyagi,4a15018a,Harsh Tyagi,exact + context,,2024-12-13 Delhi 1446106,,,,,score-v1-eecc0bff972f013a
+A271,Luckyraj Vaghela,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A272,Mopada Ravikiran,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A273,Rohit Kumar,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A274,Yash Rathod,5e941faa,YV Rathod,exact + context,,2026-11-26 Vidarbha 1546784,,,,,score-v1-eecc0bff972f013a
+A275,Ankit Dabas,cbe8cf26,Ankit Dabas,exact + context,,2016-01-10 Jharkhand 902235,,,,,score-v1-eecc0bff972f013a
+A276,Irfan ul-Haq,c9b0f3df,Irfan-ul-Haq,exact + context,,2021-11-09 Jammu & Kashmir 1280282,,,,,score-v1-eecc0bff972f013a
+A277,Jitender Pal,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A278,Jonty Sidhu,b3309131,Jonty Sidhu,exact + context,,2021-01-19 Delhi 1244395,,,,,score-v1-eecc0bff972f013a
+A279,Pavan Shankar,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A280,Rohan Rana,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A281,Siddhant Bansal,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A282,Sumit Sharma,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A283,Mayank Agarwal,00ea847a,MA Agarwal,exact + context,2025-06-03 Royal Challengers Bengaluru 1473511,2023-10-25 Karnataka 1383539,,,131,130,score-v1-eecc0bff972f013a
+A284,Shamim Hossain,711249d1,Shamim Hossain,exact + context,,,2026-06-21 Bangladesh 1532485,,,,score-v1-eecc0bff972f013a
+A285,George Linde,e5437608,GF Linde,exact + context,2026-04-26 Lucknow Super Giants 1529281,,2026-03-25 South Africa 1491739,,3,3,score-v1-eecc0bff972f013a
+A286,Hasan Mahmud,80ad39ac,Hasan Mahmud,exact + context,,,2025-06-01 Bangladesh 1483787,,,,score-v1-eecc0bff972f013a
+A287,Nahid Rana,5318ee68,Nahid Rana,exact + context,,,2026-07-17 Bangladesh 1538302,,,,score-v1-eecc0bff972f013a
+A288,Taskin Ahmed,ef18b66e,Taskin Ahmed,exact + context,,,2026-07-19 Bangladesh 1538303,,,,score-v1-eecc0bff972f013a
+A289,Swastik Chhikara,f6683eaa,SS Chikara,initials or variant + context,,2026-11-20 Uttar Pradesh 1546716,,,0,,score-v1-eecc0bff972f013a
+A290,Utkarsh Singh,b2a55ac1,Utkarsh Singh,exact + context,,2026-11-26 Jharkhand 1546773,,,0,,score-v1-eecc0bff972f013a
+A291,Abhinav Tejrana,3f3552d1,A Tejrana,initials or variant + context,,2026-11-26 Goa 1546786,,,,,score-v1-eecc0bff972f013a
+A292,Navdeep Saini,21d4e29b,Navdeep Saini,exact + context,2026-04-09 Kolkata Knight Riders 1527688,2023-11-04 Delhi 1383566,2021-07-28 India 1262759,,34,34,score-v1-eecc0bff972f013a
+A293,Ajay Kookana,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A294,Devon Conway,df5a6881,DP Conway,exact + context,2025-05-25 Chennai Super Kings 1473504,,2026-03-20 New Zealand 1491737,,29,29,score-v1-eecc0bff972f013a
+A295,Jordan Hermann,e87aeca2,J Hermann,exact + context,,,2026-09-06 South Africa 1549530,,,,score-v1-eecc0bff972f013a
+A296,Tim Robinson,5d664346,TB Robinson,initials or variant + context,,,2026-05-02 New Zealand 1528277,,,,score-v1-eecc0bff972f013a
+A297,Rahmanullah Gurbaz,0bacade8,Rahmanullah Gurbaz,exact + context,2025-05-07 Kolkata Knight Riders 1473494,,,,19,18,score-v1-eecc0bff972f013a
+A298,Sam Harper,a756e61a,SB Harper,exact + context,,,2026-12-02 Australia 1528710,,,,score-v1-eecc0bff972f013a
+A299,Joshua Brown,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+A300,Pavan Rathnayake,c1fdfb46,P Rathnayake,initials or variant + context,,,2026-06-14 Sri Lanka 1538309,,,,score-v1-eecc0bff972f013a
+R1,Akeal Hosein,4d7f517e,AJ Hosein,exact + context,2026-05-18 Chennai Super Kings 1529306,,2026-10-09 West Indies 1529231,1529231,,8,score-v1-eecc0bff972f013a
+R2,Anshul Kamboj,fcc21ace,A Kamboj,initials or variant + context,2026-05-21 Chennai Super Kings 1529309,2023-10-23 Haryana 1383507,,,,25,score-v1-eecc0bff972f013a
+R3,Ayush Mhatre,b2b4f545,A Mhatre,initials or variant + context,2026-04-18 Chennai Super Kings 1529270,,,,,13,score-v1-eecc0bff972f013a
+R4,Dewald Brevis,844e79d1,D Brevis,exact + context,2026-05-21 Chennai Super Kings 1529309,,2026-09-06 South Africa 1549530,1549530,,27,score-v1-eecc0bff972f013a
+R5,Gurjapneet Singh,cc61ee8f,Gurjapneet Singh,exact + context,2026-05-21 Chennai Super Kings 1529309,2026-11-26 Tamil Nadu 1546778,,,,8,score-v1-eecc0bff972f013a
+R6,Jack Edwards,f787e0eb,J Edwards,exact + context,,,2026-12-02 Australia 1528710,1519636,,,score-v1-eecc0bff972f013a
+R7,Jamie Overton,59559bc2,J Overton,initials or variant + context,2026-05-10 Chennai Super Kings 1529296,,2026-12-02 England 1528710,1496587,,13,score-v1-eecc0bff972f013a
+R8,Kartik Sharma,7b679de5,Kartik Sharma,exact + context,2026-05-21 Chennai Super Kings 1529309,2026-12-02 Rajasthan 1546792,,,,11,score-v1-eecc0bff972f013a
+R9,Liam Livingstone,50c6bc2b,LS Livingstone,exact + context,2026-04-18 Sunrisers Hyderabad 1529270,,2025-02-02 England 1439903,1439903,,51,score-v1-eecc0bff972f013a
+R10,Mukesh Choudhary,765a4731,Mukesh Choudhary,exact + context,2026-05-21 Chennai Super Kings 1529309,2026-11-26 Maharashtra 1546781,,,,24,score-v1-eecc0bff972f013a
+R11,Noor Ahmad,efc04be7,Noor Ahmad,exact + context,2026-05-21 Chennai Super Kings 1529309,,,ICC 2026 squads,,51,score-v1-eecc0bff972f013a
+R12,Rahul Chahar,2ed569a0,RD Chahar,initials or variant + context,2026-04-03 Chennai Super Kings 1527680,2026-11-26 Rajasthan 1546772,2021-11-08 India 1273753,,,80,score-v1-eecc0bff972f013a
+R13,Ramakrishna Ghosh,dee07622,RS Ghosh,initials or variant + context,2026-05-02 Chennai Super Kings 1529287,2026-11-22 Maharashtra 1546745,,,,1,score-v1-eecc0bff972f013a
+R14,Ruturaj Gaikwad,45a43fe2,RD Gaikwad,initials or variant + context,2026-05-21 Chennai Super Kings 1529309,2026-11-24 Maharashtra 1546763,2024-07-13 India 1420226,,,85,score-v1-eecc0bff972f013a
+R15,Sanju Samson,a4cc73aa,SV Samson,exact + context,2026-05-21 Chennai Super Kings 1529309,2026-12-02 Keralam 1546791,2026-11-01 India 1539436,,,190,score-v1-eecc0bff972f013a
+R16,Sarfaraz Khan,f088b960,SN Khan,initials or variant + context,2026-04-26 Chennai Super Kings 1529280,2026-12-02 Mumbai 1546794,,,,58,score-v1-eecc0bff972f013a
+R17,Shivam Dube,a4e37e47,S Dube,exact + context,2026-05-21 Chennai Super Kings 1529309,2026-12-02 Mumbai 1546794,2026-10-17 India 1529234,,,92,score-v1-eecc0bff972f013a
+R18,Shreyas Gopal,7a8bd078,S Gopal,exact + context,2024-04-18 Mumbai Indians 1426271,2023-11-02 Kerala 1383563,,,,52,score-v1-eecc0bff972f013a
+R19,Urvil Patel,cf59b3f0,Urvil Patel,exact + context,2026-05-21 Chennai Super Kings 1529309,2026-11-26 Gujarat 1546786,,,,10,score-v1-eecc0bff972f013a
+R20,Ashutosh Sharma,84d9c311,Ashutosh Sharma,exact + context,2026-05-24 Delhi Capitals 1529313,2026-11-26 Gujarat 1546786,,,,32,score-v1-eecc0bff972f013a
+R21,Auqib Dar,7c3c0337,Auqib Nabi,initials or variant + context,2026-05-24 Delhi Capitals 1529313,2023-10-16 Jammu & Kashmir 1383437,,,,5,score-v1-eecc0bff972f013a
+R22,Axar Patel,2e171977,AR Patel,exact + context,2026-05-24 Delhi Capitals 1529313,2023-10-25 Gujarat 1383534,2026-10-30 India 1539435,,,177,score-v1-eecc0bff972f013a
+R23,David Miller,d67d5f00,DA Miller,exact + context,2026-05-24 Delhi Capitals 1529313,,2026-03-04 South Africa 1512771,1512771,,152,score-v1-eecc0bff972f013a
+R24,KL Rahul,b17e2f24,KL Rahul,exact + context,2026-05-24 Delhi Capitals 1529313,2019-12-01 Karnataka 1205862,2022-11-10 India 1298178,,,160,score-v1-eecc0bff972f013a
+R25,Kyle Jamieson,68c56d09,KA Jamieson,exact + context,2026-05-01 Delhi Capitals 1529286,,2026-10-27 New Zealand 1539434,1539434,,15,score-v1-eecc0bff972f013a
+R26,Lungisani Ngidi,f834dcfc,L Ngidi,initials or variant + context,2026-05-24 Delhi Capitals 1529313,,2026-03-04 South Africa 1512771,1512771,,28,score-v1-eecc0bff972f013a
+R27,Madhav Tiwari,fb5f69e4,M Tiwari,initials or variant + context,2026-05-24 Delhi Capitals 1529313,,,,,5,score-v1-eecc0bff972f013a
+R28,Mukesh Kumar,2cffab74,Mukesh Kumar,exact + context,2026-05-17 Delhi Capitals 1529305,2026-11-26 Bengal 1546772,2024-07-14 India 1420227,,,42,score-v1-eecc0bff972f013a
+R29,Prithvi Shaw,8b3e9c7c,PP Shaw,exact + context,2024-04-29 Delhi Capitals 1426285,2026-11-26 Maharashtra 1546781,2021-07-25 India 1262758,,,79,score-v1-eecc0bff972f013a
+R30,Rishabh Pant,919a3be2,RR Pant,exact + context,2026-05-23 Lucknow Super Giants 1529311,2019-11-27 Delhi 1205856,2024-07-28 India 1442988,,,139,score-v1-eecc0bff972f013a
+R31,Sameer Rizvi,f89d3b11,Sameer Rizvi,exact + context,2026-05-08 Delhi Capitals 1529294,2026-11-26 Uttar Pradesh 1546774,,,,25,score-v1-eecc0bff972f013a
+R32,Tripurana Vijay,51ec3919,T Vijay,initials or variant + context,2026-05-17 Delhi Capitals 1529305,2026-12-02 Andhra 1546792,,,,1,score-v1-eecc0bff972f013a
+R33,Tristan Stubbs,85b3fab2,T Stubbs,exact + context,2026-05-24 Delhi Capitals 1529313,,2026-03-04 South Africa 1512771,1512771,,47,score-v1-eecc0bff972f013a
+R34,Vipraj Nigam,5ffc0565,V Nigam,initials or variant + context,2026-05-08 Delhi Capitals 1529294,2024-12-11 Uttar Pradesh 1446102,,,,19,score-v1-eecc0bff972f013a
+R35,Zeeshan Ansari,36619795,Zeeshan Ansari,exact + context,2025-05-19 Sunrisers Hyderabad 1473499,2026-11-20 Uttar Pradesh 1546716,,,,10,score-v1-eecc0bff972f013a
+R36,Anuj Rawat,c8f5f961,Anuj Rawat,exact + context,2024-04-15 Royal Challengers Bengaluru 1426268,2026-11-26 Delhi 1546776,,,,24,score-v1-eecc0bff972f013a
+R37,Ashok Sharma,50c09020,Ashok Sharma,exact + context,2026-04-20 Gujarat Titans 1529273,,2026-07-26 India 1530062,,,6,score-v1-eecc0bff972f013a
+R38,Glenn Phillips,9a46c4e5,GD Phillips,exact + context,2026-04-20 Gujarat Titans 1529273,,2026-11-01 New Zealand 1539436,1539436,,14,score-v1-eecc0bff972f013a
+R39,Gurnoor Singh Brar,99258814,Gurnoor Brar,initials or variant + context,2023-04-28 Punjab Kings 1359512,,,,,1,score-v1-eecc0bff972f013a
+R40,Harshal Patel,f986ca1a,HV Patel,initials or variant + context,2026-05-22 Sunrisers Hyderabad 1529310,2026-11-24 Gujarat 1546767,2023-01-03 India 1348640,,,123,score-v1-eecc0bff972f013a
+R41,Jason Holder,0f721006,JO Holder,exact + context,2026-05-31 Gujarat Titans 1535465,,2026-06-14 West Indies 1538309,1538309,,57,score-v1-eecc0bff972f013a
+R42,Jayant Yadav,81049310,J Yadav,exact + context,2023-04-22 Gujarat Titans 1359504,2026-11-26 Chhattisgarh 1546784,,,,20,score-v1-eecc0bff972f013a
+R43,Jos Buttler,99b75528,JC Buttler,exact + context,2026-05-31 Gujarat Titans 1535465,,2026-09-19 England 1496587,1496587,,138,score-v1-eecc0bff972f013a
+R44,Kagiso Rabada,e62dd25d,K Rabada,exact + context,2026-05-31 Gujarat Titans 1535465,,2026-03-04 South Africa 1512771,1512771,,101,score-v1-eecc0bff972f013a
+R45,Kumar Kushagra,57ca01b3,Kumar Kushagra,exact + context,2026-04-04 Gujarat Titans 1527682,2021-11-05 Jharkhand 1280224,,,,5,score-v1-eecc0bff972f013a
+R46,Manav Suthar,025c4400,MJ Suthar,initials or variant + context,2026-05-03 Gujarat Titans 1529289,2026-12-02 Rajasthan 1546792,,,,5,score-v1-eecc0bff972f013a
+R47,Mohammad Siraj,2f49c897,Mohammed Siraj,initials or variant + context,2026-05-31 Gujarat Titans 1535465,2021-11-06 Hyderabad (India) 1280249,2026-02-07 India 1512721,,,125,score-v1-eecc0bff972f013a
+R48,Mohd. Arshad Khan,12314277,Arshad Khan,initials or variant + context,2026-05-31 Gujarat Titans 1535465,2023-10-19 Madhya Pradesh 1383485,,,,27,score-v1-eecc0bff972f013a
+R49,Nishant Sindhu,3cea23da,N Sindhu,initials or variant + context,2026-05-31 Gujarat Titans 1535465,2026-11-26 Haryana 1546775,,,,8,score-v1-eecc0bff972f013a
+R50,Prasidh Krishna,85e0cf10,M Prasidh Krishna,initials or variant + context,2026-05-31 Gujarat Titans 1535465,2023-10-25 Karnataka 1383539,2026-07-11 India 1496578,,,78,score-v1-eecc0bff972f013a
+R51,R. Sai Kishore,c7a995d3,R Sai Kishore,exact + context,2026-05-29 Gujarat Titans 1535464,2026-11-26 Tamil Nadu 1546778,2023-10-06 India 1399117,,,28,score-v1-eecc0bff972f013a
+R52,Rahul Tewatia,39a2dfa8,R Tewatia,initials or variant + context,2026-05-31 Gujarat Titans 1535465,2026-11-26 Haryana 1546775,,,,124,score-v1-eecc0bff972f013a
+R53,Rashid Khan,5f547c8b,Rashid Khan,exact + context,2026-05-31 Gujarat Titans 1535465,,2018-05-31 ICC World XI 1141232,ICC 2026 squads,,153,score-v1-eecc0bff972f013a
+R54,Sai Sudharsan,d5130a30,B Sai Sudharsan,initials or variant + context,2026-05-31 Gujarat Titans 1535465,2023-10-25 Tamil Nadu 1383541,2024-07-07 India 1420224,,,57,score-v1-eecc0bff972f013a
+R55,Shubman Gill,b4b99816,Shubman Gill,exact + context,2026-05-31 Gujarat Titans 1535465,2022-11-03 Punjab 1333053,2025-12-14 India 1479578,,,134,score-v1-eecc0bff972f013a
+R56,Tom Banton,25f7b7d6,T Banton,exact + context,2020-10-21 Kolkata Knight Riders 1216494,,2026-12-02 England 1528710,1496587,,2,score-v1-eecc0bff972f013a
+R57,Washington Sundar,f19ccfad,Washington Sundar,exact + context,2026-05-31 Gujarat Titans 1535465,2023-10-25 Tamil Nadu 1383541,2026-10-03 India 1552779,,,83,score-v1-eecc0bff972f013a
+R58,Angkrish Raghuvanshi,d7017798,A Raghuvanshi,initials or variant + context,2026-05-20 Kolkata Knight Riders 1529308,2026-12-02 Mumbai 1546794,,,,35,score-v1-eecc0bff972f013a
+R59,Anukul Roy,e4cdf230,AS Roy,exact + context,2026-05-24 Kolkata Knight Riders 1529313,2026-11-26 Jharkhand 1546773,,,,25,score-v1-eecc0bff972f013a
+R60,Cameron Green,eaa76d3c,C Green,exact + context,2026-05-24 Kolkata Knight Riders 1529313,,2026-02-20 Australia 1512758,1512758,,43,score-v1-eecc0bff972f013a
+R61,Finn Allen,bf74b130,FH Allen,initials or variant + context,2026-05-24 Kolkata Knight Riders 1529313,,2026-11-01 New Zealand 1539436,1539436,,11,score-v1-eecc0bff972f013a
+R62,Harshit Rana,77b1aa15,Harshit Rana,exact + context,2025-05-25 Kolkata Knight Riders 1473505,2026-12-02 Delhi 1546793,2026-07-07 India 1496576,,,33,score-v1-eecc0bff972f013a
+R63,Kartik Tyagi,5d2eea49,Kartik Tyagi,exact + context,2026-05-24 Kolkata Knight Riders 1529313,2026-11-26 Uttar Pradesh 1546774,,,,34,score-v1-eecc0bff972f013a
+R64,Manish Pandey,93b4fc78,MK Pandey,exact + context,2026-05-24 Kolkata Knight Riders 1529313,2026-11-26 Karnataka 1546771,2020-12-04 India 1223952,,,180,score-v1-eecc0bff972f013a
+R65,Prashant Solanki,c695b423,PH Solanki,initials or variant + context,2022-05-20 Chennai Super Kings 1304114,2026-11-26 Maharashtra 1546781,,,,2,score-v1-eecc0bff972f013a
+R66,Ramandeep Singh,be24ead0,Ramandeep Singh,exact + context,2026-04-26 Kolkata Knight Riders 1529281,2026-12-02 Punjab 1546794,2024-11-15 India 1449304,,,38,score-v1-eecc0bff972f013a
+R67,Rinku Singh,0a509d6b,RK Singh,exact + context,2026-05-24 Kolkata Knight Riders 1529313,2024-12-11 Uttar Pradesh 1446102,2026-07-26 India 1530062,,,72,score-v1-eecc0bff972f013a
+R68,Rovman Powell,650d5e49,R Powell,initials or variant + context,2026-05-24 Kolkata Knight Riders 1529313,,2026-10-17 West Indies 1529234,1529234,,39,score-v1-eecc0bff972f013a
+R69,Sarthak Ranjan,d7cdefa9,Sarthak Ranjan,exact + context,,2026-11-18 Delhi 1546701,,,,,score-v1-eecc0bff972f013a
+R70,Saurabh Dubey,11061889,SR Dubey,initials or variant + context,2026-05-24 Kolkata Knight Riders 1529313,2026-12-02 Vidarbha 1546793,,,,4,score-v1-eecc0bff972f013a
+R71,Sunil Narine,9d430b40,SP Narine,exact + context,2026-05-24 Kolkata Knight Riders 1529313,,2019-08-06 West Indies 1188623,1188623,,201,score-v1-eecc0bff972f013a
+R72,Tim Seifert,4663bd23,TL Seifert,initials or variant + context,2026-04-26 Kolkata Knight Riders 1529281,,2026-11-01 New Zealand 1539436,1539436,,6,score-v1-eecc0bff972f013a
+R73,Vaibhav Arora,7c3b3b78,VG Arora,initials or variant + context,2026-05-13 Kolkata Knight Riders 1529300,2022-11-05 Himachal Pradesh 1333055,,,,43,score-v1-eecc0bff972f013a
+R74,Varun Chakaravarthy,5b7ab5a9,CV Varun,initials or variant + context,2026-05-24 Kolkata Knight Riders 1529313,2026-11-14 Tamil Nadu 1546664,2026-11-01 India 1539436,,,94,score-v1-eecc0bff972f013a
+R75,Abdul Samad,8e514b4c,Abdul Samad,exact + context,2026-05-23 Lucknow Super Giants 1529311,2026-11-26 Jammu & Kashmir 1546775,,,,71,score-v1-eecc0bff972f013a
+R76,Aiden Markram,6a26221c,AK Markram,exact + context,2026-05-15 Lucknow Super Giants 1529302,,2026-03-04 South Africa 1512771,1512771,,69,score-v1-eecc0bff972f013a
+R77,Akash Singh,b483905d,Akash Singh,exact + context,2026-05-19 Lucknow Super Giants 1529307,2024-12-13 Baroda 1446105,,,,12,score-v1-eecc0bff972f013a
+R78,Akshat Raghuwanshi,d8d67045,Akshat Raghuwanshi,exact + context,2026-05-10 Lucknow Super Giants 1529296,2026-11-22 Madhya Pradesh 1546745,,,,3,score-v1-eecc0bff972f013a
+R79,Arjun Tendulkar,44aac2f0,Arjun Tendulkar,exact + context,2026-05-23 Lucknow Super Giants 1529311,2023-10-21 Goa 1383499,,,,6,score-v1-eecc0bff972f013a
+R80,Arshin Kulkarni,2d140b79,AA Kulkarni,initials or variant + context,2026-05-23 Lucknow Super Giants 1529311,2026-11-26 Maharashtra 1546781,,,,4,score-v1-eecc0bff972f013a
+R81,Ayush Badoni,872b03f7,A Badoni,exact + context,2026-05-23 Lucknow Super Giants 1529311,2026-12-02 Delhi 1546793,,,,66,score-v1-eecc0bff972f013a
+R82,Digvesh Rathi,13fc5c6d,DS Rathi,initials or variant + context,2026-05-23 Lucknow Super Giants 1529311,2026-12-02 Delhi 1546793,,,,23,score-v1-eecc0bff972f013a
+R83,Josh Inglis,989889ff,JP Inglis,exact + context,2026-05-23 Lucknow Super Giants 1529311,,2026-06-21 Australia 1532485,1532485,,17,score-v1-eecc0bff972f013a
+R84,Kuldeep Yadav,8d2c70ad,Kuldeep Yadav,exact + context,2026-05-24 Delhi Capitals 1529313,2026-11-26 Uttar Pradesh 1546774,2026-10-09 India 1529231,,,111,score-v1-eecc0bff972f013a
+R85,Mayank Yadav,b1ad996b,MP Yadav,initials or variant + context,2026-05-19 Lucknow Super Giants 1529307,2026-11-26 Delhi 1546776,2026-10-30 India 1539435,,,10,score-v1-eecc0bff972f013a
+R86,Mitchell Marsh,3d8feaf8,MR Marsh,exact + context,2026-05-19 Lucknow Super Giants 1529307,,2026-12-02 Australia 1528710,1532485,,68,score-v1-eecc0bff972f013a
+R87,Mohsin Khan,c33d8116,Mohsin Khan,exact + context,2026-05-23 Lucknow Super Giants 1529311,2026-11-20 Uttar Pradesh 1546716,,,,31,score-v1-eecc0bff972f013a
+R88,Mukul Choudhary,1c84109e,MD Choudhary,initials or variant + context,2026-05-23 Lucknow Super Giants 1529311,2026-12-02 Rajasthan 1546792,,,,10,score-v1-eecc0bff972f013a
+R89,Nicholas Pooran,3241e3fd,N Pooran,exact + context,2026-05-23 Lucknow Super Giants 1529311,,2024-12-19 West Indies 1433385,1433385,,104,score-v1-eecc0bff972f013a
+R90,Prince Yadav,80b2fb19,Prince Yadav,exact + context,2026-05-23 Lucknow Super Giants 1529311,2026-12-02 Delhi 1546793,2026-11-01 India 1539436,,,20,score-v1-eecc0bff972f013a
+R91,Sam Curran,e94915e6,SM Curran,exact + context,2025-05-03 Chennai Super Kings 1473489,,2026-12-02 England 1528710,1496578,,64,score-v1-eecc0bff972f013a
+R92,Shahbaz Ahmed,f9e6e7ef,Shahbaz Ahmed,exact + context,2026-05-19 Lucknow Super Giants 1529307,2026-11-14 Bengal 1546660,2023-10-06 India 1399117,,,63,score-v1-eecc0bff972f013a
+R93,Arshdeep Singh,244048f6,Arshdeep Singh,exact + context,2026-05-23 Punjab Kings 1529311,2023-11-06 Punjab 1383568,2026-11-01 India 1539436,,,97,score-v1-eecc0bff972f013a
+R94,Ashwani Kumar,d45c29b1,Ashwani Kumar,exact + context,2026-04-29 Mumbai Indians 1529284,2022-11-01 Punjab 1333049,,,,10,score-v1-eecc0bff972f013a
+R95,Corbin Bosch,172dff15,C Bosch,exact + context,2026-05-24 Mumbai Indians 1529312,,2026-03-04 South Africa 1512771,1512771,,9,score-v1-eecc0bff972f013a
+R96,Jasprit Bumrah,462411b3,JJ Bumrah,exact + context,2026-05-20 Mumbai Indians 1529308,2016-01-18 Gujarat 955063,2026-10-03 India 1552779,,,158,score-v1-eecc0bff972f013a
+R97,Mitchell Santner,e4a0deae,MJ Santner,exact + context,2026-04-23 Mumbai Indians 1529276,,2026-11-01 New Zealand 1539436,1539436,,35,score-v1-eecc0bff972f013a
+R98,Naman Dhir,fffa744b,Naman Dhir,exact + context,2026-05-24 Mumbai Indians 1529312,2026-12-02 Punjab 1546794,2026-11-01 India 1539436,,,37,score-v1-eecc0bff972f013a
+R99,Quinton de Kock,372455c4,Q de Kock,exact + context,2026-04-23 Mumbai Indians 1529276,,2026-03-04 South Africa 1512771,1512771,,118,score-v1-eecc0bff972f013a
+R100,Raghu Sharma,5b615e7c,Raghu Sharma,exact + context,2026-05-24 Mumbai Indians 1529312,2026-11-16 Punjab 1546685,,,,6,score-v1-eecc0bff972f013a
+R101,Raj Angad Bawa,ba6b2f91,RA Bawa,initials or variant + context,2026-05-14 Mumbai Indians 1529301,2024-12-09 Chandigarh 1446099,,,,8,score-v1-eecc0bff972f013a
+R102,Rohit Sharma,740742ef,RG Sharma,exact + context,2026-05-24 Mumbai Indians 1529312,,2024-06-29 India 1415755,,,281,score-v1-eecc0bff972f013a
+R103,Ryan Rickelton,e66732f8,RD Rickelton,exact + context,2026-05-24 Mumbai Indians 1529312,,2026-03-04 South Africa 1512771,1512771,,26,score-v1-eecc0bff972f013a
+R104,Shardul Thakur,1abb78f8,SN Thakur,exact + context,2026-05-24 Mumbai Indians 1529312,2026-12-02 Mumbai 1546794,2022-02-20 India 1278681,,,114,score-v1-eecc0bff972f013a
+R105,Sherfane Rutherford,d014d5ac,SE Rutherford,exact + context,2026-05-14 Mumbai Indians 1529301,,2026-10-17 West Indies 1529234,1529234,,31,score-v1-eecc0bff972f013a
+R106,Suryakumar Yadav,271f83cd,SA Yadav,initials or variant + context,2026-05-24 Mumbai Indians 1529312,2026-12-02 Mumbai 1546794,2026-03-08 India 1512773,,,179,score-v1-eecc0bff972f013a
+R107,Tilak Varma,b0482a1d,Tilak Varma,exact + context,2026-05-24 Mumbai Indians 1529312,2023-10-21 Hyderabad (India) 1383491,2026-11-01 India 1539436,,,68,score-v1-eecc0bff972f013a
+R108,Will Jacks,9caf69a1,WG Jacks,exact + context,2026-05-24 Mumbai Indians 1529312,,2026-11-21 England 1528706,1496587,,28,score-v1-eecc0bff972f013a
+R109,Azmatullah Omarzai,8f6dd463,Azmatullah Omarzai,exact + context,2026-05-23 Punjab Kings 1529311,,,ICC 2026 squads,,20,score-v1-eecc0bff972f013a
+R110,Ben Dwarshuis,e1b9f3a9,BJ Dwarshuis,exact + context,2026-05-11 Punjab Kings 1529298,,2026-11-27 Australia 1528708,1512737,,1,score-v1-eecc0bff972f013a
+R111,Cooper Connolly,fe366f34,C Connolly,initials or variant + context,2026-05-23 Punjab Kings 1529311,,2026-06-21 Australia 1532485,1532485,,14,score-v1-eecc0bff972f013a
+R112,Hardik Pandya,dbe50b21,HH Pandya,exact + context,2026-05-24 Mumbai Indians 1529312,2024-12-13 Baroda 1446105,2026-03-08 India 1512773,,,162,score-v1-eecc0bff972f013a
+R113,Harnoor Pannu,,,unresolved,,,,,,,score-v1-eecc0bff972f013a
+R114,Harpreet Brar,c05edf8e,Harpreet Brar,exact + context,2026-05-17 Punjab Kings 1529304,2026-11-30 Punjab 1546787,,,,51,score-v1-eecc0bff972f013a
+R115,Marco Jansen,81c36ee9,M Jansen,exact + context,2026-05-23 Punjab Kings 1529311,,2026-03-04 South Africa 1512771,1512771,,49,score-v1-eecc0bff972f013a
+R116,Marcus Stoinis,d9273ee7,MP Stoinis,exact + context,2026-05-23 Punjab Kings 1529311,,2026-02-20 Australia 1512758,1512758,,123,score-v1-eecc0bff972f013a
+R117,Musheer Khan,d621b427,Musheer Khan,exact + context,2025-05-29 Punjab Kings 1473508,2026-12-02 Mumbai 1546794,,,,1,score-v1-eecc0bff972f013a
+R118,Prabhsimran Singh,9418198b,P Simran Singh,exact + context,2026-05-23 Punjab Kings 1529311,2026-12-02 Punjab 1546794,,,,66,score-v1-eecc0bff972f013a
+R119,Priyansh Arya,b5797845,Priyansh Arya,exact + context,2026-05-23 Punjab Kings 1529311,2026-12-02 Delhi 1546793,,,,31,score-v1-eecc0bff972f013a
+R120,Shashank Singh,26989d80,Shashank Singh,exact + context,2026-05-23 Punjab Kings 1529311,2026-11-24 Puducherry 1546765,,,,54,score-v1-eecc0bff972f013a
+R121,Shreyas Iyer,85ec8e33,SS Iyer,exact + context,2026-05-23 Punjab Kings 1529311,2026-12-02 Mumbai 1546794,2026-11-01 India 1539436,,,147,score-v1-eecc0bff972f013a
+R122,Suryansh Shedge,970ddd24,Suryansh Shedge,exact + context,2026-05-23 Punjab Kings 1529311,2026-12-02 Mumbai 1546794,2026-07-26 India 1530062,,,12,score-v1-eecc0bff972f013a
+R123,Vishnu Vinod,0494fa6e,Vishnu Vinod,exact + context,2026-05-14 Punjab Kings 1529301,2026-12-02 Keralam 1546791,,,,7,score-v1-eecc0bff972f013a
+R124,Vyshak Vijaykumar,54e52590,Vijaykumar Vyshak,initials or variant + context,2026-05-23 Punjab Kings 1529311,2026-11-20 Karnataka 1546717,,,,26,score-v1-eecc0bff972f013a
+R125,Xavier Bartlett,3b53243a,XC Bartlett,exact + context,2026-05-14 Punjab Kings 1529301,,2026-06-17 Australia 1532483,1532483,,13,score-v1-eecc0bff972f013a
+R126,Yash Thakur,4b31f3a3,Yash Thakur,exact + context,2026-05-11 Punjab Kings 1529298,2026-12-02 Vidarbha 1546793,2026-09-22 India 1552859,,,22,score-v1-eecc0bff972f013a
+R127,Yuzvendra Chahal,57ee1fde,YS Chahal,exact + context,2026-05-23 Punjab Kings 1529311,2026-11-26 Haryana 1546775,2023-08-13 India 1381221,,,189,score-v1-eecc0bff972f013a
+R128,Aman Rao Perala,d25e7bb5,Aman Rao,initials or variant + context,,2026-11-26 Hyderabad (India) 1546785,,,,,score-v1-eecc0bff972f013a
+R129,Brijesh Sharma,133bbd61,Brijesh Sharma,exact + context,2026-05-29 Rajasthan Royals 1535464,2026-11-26 Jammu & Kashmir 1546775,,,,13,score-v1-eecc0bff972f013a
+R130,Dasun Shanaka,3ff033bb,MD Shanaka,exact + context,2026-05-29 Rajasthan Royals 1535464,,2026-10-13 Sri Lanka 1550710,1550710,,10,score-v1-eecc0bff972f013a
+R131,Dhruv Jurel,bcf325d2,Dhruv Jurel,exact + context,2026-05-29 Rajasthan Royals 1535464,2023-11-02 Uttar Pradesh 1383562,2025-01-28 India 1439901,,,57,score-v1-eecc0bff972f013a
+R132,Donovan Ferreira,f0af99a7,D Ferreira,exact + context,2026-05-29 Rajasthan Royals 1535464,,2025-12-19 South Africa 1479580,1479580,,18,score-v1-eecc0bff972f013a
+R133,Jofra Archer,5574750c,JC Archer,exact + context,2026-05-29 Rajasthan Royals 1535464,,2026-09-19 England 1496587,1496587,,68,score-v1-eecc0bff972f013a
+R134,Lhuan-dre Pretorius,60aa2db3,LG Pretorius,exact + context,2026-05-19 Rajasthan Royals 1529307,,2026-09-04 South Africa 1549529,1549529,,2,score-v1-eecc0bff972f013a
+R135,Manimaran Siddharth,cf0ccafa,M Siddharth,initials or variant + context,2026-05-04 Lucknow Super Giants 1529290,2026-11-24 Tamil Nadu 1546758,,,,9,score-v1-eecc0bff972f013a
+R136,Mohammed Shami,8cf9814c,Mohammed Shami,exact + context,2026-05-23 Lucknow Super Giants 1529311,2026-11-26 Bengal 1546772,2025-02-02 India 1439903,,,132,score-v1-eecc0bff972f013a
+R137,Nandre Burger,465aa633,N Burger,initials or variant + context,2026-05-29 Rajasthan Royals 1535464,,2025-10-31 South Africa 1501896,1501896,,18,score-v1-eecc0bff972f013a
+R138,Ravi Bishnoi,df064e1a,Ravi Bishnoi,exact + context,2026-05-01 Rajasthan Royals 1529286,2026-11-26 Gujarat 1546786,2026-10-03 India 1552779,,,86,score-v1-eecc0bff972f013a
+R139,Ravindra Jadeja,fe93fd9d,RA Jadeja,exact + context,2026-05-29 Rajasthan Royals 1535464,,2024-06-29 India 1415755,,,267,score-v1-eecc0bff972f013a
+R140,Riyan Parag,04a418e8,R Parag,exact + context,2026-05-29 Rajasthan Royals 1535464,2023-11-04 Assam 1383567,2024-10-12 India 1439895,,,97,score-v1-eecc0bff972f013a
+R141,Sandeep Sharma,ce820073,Sandeep Sharma,exact + context,2026-05-19 Rajasthan Royals 1529307,2026-11-20 Chandigarh 1546716,2015-07-19 India 885971,,,142,score-v1-eecc0bff972f013a
+R142,Shubham Dubey,6b2ff18f,SB Dubey,exact + context,2026-05-24 Rajasthan Royals 1529312,2026-12-02 Vidarbha 1546793,,,,20,score-v1-eecc0bff972f013a
+R143,Sushant Mishra,92500ad5,SS Mishra,initials or variant + context,2026-05-27 Rajasthan Royals 1535463,2026-11-24 Jharkhand 1546757,,,,2,score-v1-eecc0bff972f013a
+R144,Vaibhav Sooryavanshi,470f446b,V Suryavanshi,initials or variant + context,2026-05-29 Rajasthan Royals 1535464,2026-11-14 Bihar 1546663,2026-10-27 India 1539434,,,23,score-v1-eecc0bff972f013a
+R145,Yash Raj Punja,02dfebbe,Yash Raj Punja,exact + context,2026-05-29 Rajasthan Royals 1535464,2026-11-22 Karnataka 1546737,,,,8,score-v1-eecc0bff972f013a
+R146,Yashasvi Jaiswal,6c19c6e5,YBK Jaiswal,initials or variant + context,2026-05-29 Rajasthan Royals 1535464,2023-10-21 Mumbai 1383488,2024-07-30 India 1442989,,,82,score-v1-eecc0bff972f013a
+R147,Abhinandan Singh,82c10dac,Abhinandan Singh,exact + context,2026-04-10 Royal Challengers Bengaluru 1527689,2026-11-26 Uttar Pradesh 1546774,,,,3,score-v1-eecc0bff972f013a
+R148,Bhuvneshwar Kumar,2e81a32d,B Kumar,exact + context,2026-05-31 Royal Challengers Bengaluru 1535465,2026-11-24 Uttar Pradesh 1546754,2026-11-01 India 1539436,,,206,score-v1-eecc0bff972f013a
+R149,Devdutt Padikkal,2c25d4f5,D Padikkal,exact + context,2026-05-31 Royal Challengers Bengaluru 1535465,2023-10-25 Karnataka 1383539,2021-07-29 India 1262760,,,90,score-v1-eecc0bff972f013a
+R150,Jacob Duffy,dadbdb68,JA Duffy,initials or variant + context,2026-05-31 Royal Challengers Bengaluru 1535465,,2026-11-01 New Zealand 1539436,1539436,,6,score-v1-eecc0bff972f013a
+R151,Jitesh Sharma,800d2d97,JM Sharma,initials or variant + context,2026-05-31 Royal Challengers Bengaluru 1535465,2026-12-02 Baroda 1546791,2025-12-19 India 1479580,,,71,score-v1-eecc0bff972f013a
+R152,Jordan Cox,ff154ecd,JM Cox,initials or variant + context,,,2026-11-29 England 1528709,1496587,,,score-v1-eecc0bff972f013a
+R153,Josh Hazlewood,03806cf8,JR Hazlewood,exact + context,2026-05-31 Royal Challengers Bengaluru 1535465,,2025-10-31 Australia 1478908,1478908,,52,score-v1-eecc0bff972f013a
+R154,Kanishk Chouhan,4014f320,K Chouhan,initials or variant + context,,2026-11-26 Haryana 1546775,,,,,score-v1-eecc0bff972f013a
+R155,Krunal Pandya,5b8c830e,KH Pandya,initials or variant + context,2026-05-31 Royal Challengers Bengaluru 1535465,2026-12-02 Baroda 1546791,2021-07-25 India 1262758,,,158,score-v1-eecc0bff972f013a
+R156,Nuwan Thushara,ee1b6c27,N Thushara,initials or variant + context,2025-05-27 Royal Challengers Bengaluru 1473507,,2026-10-13 Sri Lanka 1550710,1550710,,8,score-v1-eecc0bff972f013a
+R157,Phil Salt,3d284ca3,PD Salt,initials or variant + context,2026-04-18 Royal Challengers Bengaluru 1529269,,2026-12-02 England 1528710,1496578,,40,score-v1-eecc0bff972f013a
+R158,Rajat Patidar,c740ea83,RM Patidar,exact + context,2026-05-31 Royal Challengers Bengaluru 1535465,2026-11-26 Madhya Pradesh 1546779,,,,57,score-v1-eecc0bff972f013a
+R159,Rasikh Dar,b8527c3d,Rasikh Salam,initials or variant + context,2026-05-31 Royal Challengers Bengaluru 1535465,2026-12-02 Baroda 1546791,,,,25,score-v1-eecc0bff972f013a
+R160,Romario Shepherd,c5aef772,R Shepherd,initials or variant + context,2026-05-31 Royal Challengers Bengaluru 1535465,,2026-10-17 West Indies 1529234,1529234,,33,score-v1-eecc0bff972f013a
+R161,Suyash Sharma,9440ef41,Suyash Sharma,exact + context,2026-05-22 Royal Challengers Bengaluru 1529310,2026-12-02 Delhi 1546793,,,,39,score-v1-eecc0bff972f013a
+R162,Tim David,f1f99156,TH David,exact + context,2026-05-31 Royal Challengers Bengaluru 1535465,,2026-12-02 Australia 1528710,1532485,,66,score-v1-eecc0bff972f013a
+R163,Venkatesh Iyer,a24be938,VR Iyer,exact + context,2026-05-31 Royal Challengers Bengaluru 1535465,2024-12-15 Madhya Pradesh 1446107,2022-02-27 India 1278686,,,68,score-v1-eecc0bff972f013a
+R164,Vicky Ostwal,996e8568,VK Ostwal,initials or variant + context,,2026-11-26 Maharashtra 1546781,,,,,score-v1-eecc0bff972f013a
+R165,Virat Kohli,ba607b88,V Kohli,exact + context,2026-05-31 Royal Challengers Bengaluru 1535465,,2024-06-29 India 1415755,,,282,score-v1-eecc0bff972f013a
+R166,Yash Dayal,7210d461,Yash Dayal,exact + context,2025-06-03 Royal Challengers Bengaluru 1473511,2026-11-24 Uttar Pradesh 1546754,,,,43,score-v1-eecc0bff972f013a
+R167,Abhishek Sharma,f29185a1,Abhishek Sharma,exact + context,2026-05-27 Sunrisers Hyderabad 1535463,2026-12-02 Punjab 1546794,2026-11-01 India 1539436,,,92,score-v1-eecc0bff972f013a
+R168,Aniket Verma,a3b0600d,Aniket Verma,exact + context,2026-05-03 Sunrisers Hyderabad 1529288,2026-11-24 Madhya Pradesh 1546764,,,,24,score-v1-eecc0bff972f013a
+R169,Brydon Carse,cad40f5e,BA Carse,initials or variant + context,,,2025-10-23 England 1491719,1491719,,,score-v1-eecc0bff972f013a
+R170,Eshan Malinga,5750bcb4,E Malinga,initials or variant + context,2026-05-27 Sunrisers Hyderabad 1535463,,2026-10-13 Sri Lanka 1550710,1550710,,22,score-v1-eecc0bff972f013a
+R171,Harsh Dubey,25228673,Harsh Dubey,exact + context,2026-05-06 Sunrisers Hyderabad 1529292,2026-12-02 Vidarbha 1546793,,,,11,score-v1-eecc0bff972f013a
+R172,Heinrich Klaasen,235c2bb6,H Klaasen,exact + context,2026-05-27 Sunrisers Hyderabad 1535463,,2024-12-13 South Africa 1432212,1432212,,64,score-v1-eecc0bff972f013a
+R173,Ishan Kishan,752f7486,Ishan Kishan,exact + context,2026-05-27 Sunrisers Hyderabad 1535463,2021-01-18 Jharkhand 1244386,2026-11-01 India 1539436,,,134,score-v1-eecc0bff972f013a
+R174,Khaleel Ahmed,a2f46292,KK Ahmed,initials or variant + context,2026-04-14 Chennai Super Kings 1529265,2022-10-16 Rajasthan 1332978,2024-07-30 India 1442989,,,76,score-v1-eecc0bff972f013a
+R175,Krains Fuletra,49c05e35,KB Fuletra,initials or variant + context,,2026-11-26 Saurashtra 1546778,,,,,score-v1-eecc0bff972f013a
+R176,Nathan Ellis,9eb1455b,NT Ellis,exact + context,2025-03-23 Chennai Super Kings 1473440,,2026-06-21 Australia 1532485,1532485,,17,score-v1-eecc0bff972f013a
+R177,Nitish Kumar Reddy,aad0c365,Nithish Kumar Reddy,initials or variant + context,2026-05-27 Sunrisers Hyderabad 1535463,2021-11-09 Andhra 1280280,2026-11-01 India 1539436,,,42,score-v1-eecc0bff972f013a
+R178,Pat Cummins,ded9240e,PJ Cummins,exact + context,2026-05-27 Sunrisers Hyderabad 1535463,,2024-06-24 Australia 1415751,1415751,,80,score-v1-eecc0bff972f013a
+R179,Praful Hinge,ece7b6b3,PP Hinge,initials or variant + context,2026-05-27 Sunrisers Hyderabad 1535463,2026-11-26 Vidarbha 1546784,,,,7,score-v1-eecc0bff972f013a
+R180,Sakib Hussain,280fff14,Sakib Hussain,exact + context,2026-05-27 Sunrisers Hyderabad 1535463,2022-10-22 Bihar 1333040,,,,11,score-v1-eecc0bff972f013a
+R181,Salil Arora,d7423da1,S Arora,initials or variant + context,2026-05-27 Sunrisers Hyderabad 1535463,2026-12-02 Punjab 1546794,,,,14,score-v1-eecc0bff972f013a
+R182,Shivang Kumar,7b44eb3e,Shivang Kumar,exact + context,2026-05-27 Sunrisers Hyderabad 1535463,2026-11-26 Madhya Pradesh 1546779,,,,13,score-v1-eecc0bff972f013a
+R183,Smaran Ravichandran,c1e53c3f,R Smaran,initials or variant + context,2026-05-27 Sunrisers Hyderabad 1535463,2026-11-26 Karnataka 1546771,,,,6,score-v1-eecc0bff972f013a
+R184,T. Natarajan,ce794613,T Natarajan,exact + context,2026-05-05 Delhi Capitals 1529291,2023-10-25 Tamil Nadu 1383541,2021-03-20 India 1243392,,,74,score-v1-eecc0bff972f013a

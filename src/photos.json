@@ -1,0 +1,786 @@
+{
+  "A1": {
+    "file": "/players/A1.jpg",
+    "author": "JaumeBG",
+    "source": "https://commons.wikimedia.org/wiki/File:Bevon_Jacobs.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 2
+  },
+  "A8": {
+    "file": "/players/A8.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:3_14_Captain_Ben_(cropped)_(cropped).jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 20
+  },
+  "A12": {
+    "file": "/players/A12.jpg",
+    "author": "JaumeBG",
+    "source": "https://commons.wikimedia.org/wiki/File:Nathan_Smith_(New_Zealand).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 10
+  },
+  "A13": {
+    "file": "/players/A13.jpg",
+    "author": "JaumeBG",
+    "source": "https://commons.wikimedia.org/wiki/File:Rachin_Ravindra.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 4
+  },
+  "A15": {
+    "file": "/players/A15.jpg",
+    "author": "04 ATM 04",
+    "source": "https://commons.wikimedia.org/wiki/File:Waniya.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 12
+  },
+  "A19": {
+    "file": "/players/A19.jpg",
+    "author": "CRICKETNEXT",
+    "source": "https://commons.wikimedia.org/wiki/File:Shai_Hope.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 40
+  },
+  "A20": {
+    "file": "/players/A20.jpg",
+    "author": "JaumeBG",
+    "source": "https://commons.wikimedia.org/wiki/File:Akash_Deep.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 0
+  },
+  "A23": {
+    "file": "/players/A23.jpg",
+    "author": "G. D. GOENKA SCHOOL, AGRA",
+    "source": "https://commons.wikimedia.org/wiki/File:Deepak_Chahar.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 33
+  },
+  "A24": {
+    "file": "/players/A24.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:2_09_Jaydev_Unadkat_1.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 12
+  },
+  "A26": {
+    "file": "/players/A26.jpg",
+    "author": "www.davidmolloyphotography.com from Sydney, Australia",
+    "source": "https://commons.wikimedia.org/wiki/File:2018.02.03.22.23.14-AUSvNZL_T20_AUS_innings,_SCG_(39533156665).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": 34
+  },
+  "A27": {
+    "file": "/players/A27.jpg",
+    "author": "Dee03",
+    "source": "https://commons.wikimedia.org/wiki/File:Tushar_Deshpande.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 0
+  },
+  "A31": {
+    "file": "/players/A31.jpg",
+    "author": "Afghanistan Cricket Board",
+    "source": "https://commons.wikimedia.org/wiki/File:Mujeeb_Ur_Rahman_celebrating.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 8
+  },
+  "A37": {
+    "file": "/players/A37.jpg",
+    "author": "Dee03",
+    "source": "https://commons.wikimedia.org/wiki/File:Shahrukh_Khan.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 2
+  },
+  "A73": {
+    "file": "/players/A73.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:2_45_James_Coles_mugshot.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 37
+  },
+  "A78": {
+    "file": "/players/A78.jpg",
+    "author": "EGilham",
+    "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2-38.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 32
+  },
+  "A79": {
+    "file": "/players/A79.png",
+    "author": "@evermorestation on Twitter",
+    "source": "https://commons.wikimedia.org/wiki/File:Will_Sutherland_2023_BBL_(cropped).png",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 25
+  },
+  "A85": {
+    "file": "/players/A85.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:3_34_Sonny_Baker_mugshot.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 0
+  },
+  "A102": {
+    "file": "/players/A102.jpg",
+    "author": "Dee03",
+    "source": "https://commons.wikimedia.org/wiki/File:Sanvir_Singh.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 0
+  },
+  "A114": {
+    "file": "/players/A114.jpg",
+    "author": "Dee03",
+    "source": "https://commons.wikimedia.org/wiki/File:Ishant_Sharma_4.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": 26
+  },
+  "A128": {
+    "file": "/players/A128.jpg",
+    "author": "Neb",
+    "source": "https://commons.wikimedia.org/wiki/File:Daniel_Sams_Batting.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 30
+  },
+  "A131": {
+    "file": "/players/A131.jpg",
+    "author": "K Popal",
+    "source": "https://commons.wikimedia.org/wiki/File:Mohammad_Nabi-Australia.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": 24
+  },
+  "A133": {
+    "file": "/players/A133.jpg",
+    "author": "Calistemon",
+    "source": "https://commons.wikimedia.org/wiki/File:Roston_Chase_batting_at_Perth_Stadium,_First_Test_Australia_versus_West_Indies,_2_December_2022_09.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 30
+  },
+  "A137": {
+    "file": "/players/A137.jpg",
+    "author": "Afghanistan Cricket Board Official",
+    "source": "https://commons.wikimedia.org/wiki/File:Fazalhaq_Farooqi.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 38
+  },
+  "A138": {
+    "file": "/players/A138.jpg",
+    "author": "EGilham",
+    "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2_-_Gerald_Coetzee.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 36
+  },
+  "A140": {
+    "file": "/players/A140.jpg",
+    "author": "Dee03",
+    "source": "https://commons.wikimedia.org/wiki/File:Umesh_Yadav.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": 20
+  },
+  "A141": {
+    "file": "/players/A141.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:2_14_Will_O%27Rourke_mugshot.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 22
+  },
+  "A145": {
+    "file": "/players/A145.jpg",
+    "author": "Dee03",
+    "source": "https://commons.wikimedia.org/wiki/File:Anmolpreet_Singh_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 0
+  },
+  "A147": {
+    "file": "/players/A147.jpg",
+    "author": "Magic Book of Record",
+    "source": "https://commons.wikimedia.org/wiki/File:MananVohra_Magic_book_of_record.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 28
+  },
+  "A182": {
+    "file": "/players/A182.jpg",
+    "author": "Servite et contribuere",
+    "source": "https://commons.wikimedia.org/wiki/File:Cricketer_Chris_Green_Oran_Park_26_October_2025.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "focus": 35
+  },
+  "A187": {
+    "file": "/players/A187.jpg",
+    "author": "www.davidmolloyphotography.com from Sydney, Australia",
+    "source": "https://commons.wikimedia.org/wiki/File:2018.02.03.19.47.57-Billy_Stanlake_(40429028151).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": 10
+  },
+  "A191": {
+    "file": "/players/A191.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:1_02_Matt_Fisher_(52010351576).jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 0
+  },
+  "A216": {
+    "file": "/players/A216.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:1_03_Blair_Tickner.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 0
+  },
+  "A218": {
+    "file": "/players/A218.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:2_14_Matthew_Potts_mugshot.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 10
+  },
+  "A219": {
+    "file": "/players/A219.png",
+    "author": "Kyle Andrews",
+    "source": "https://commons.wikimedia.org/wiki/File:Reece_Topley_(cropped).png",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 20
+  },
+  "A220": {
+    "file": "/players/A220.jpg",
+    "author": "Charltonkyle",
+    "source": "https://commons.wikimedia.org/wiki/File:Richard_Gleeson.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 30
+  },
+  "A283": {
+    "file": "/players/A283.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:2_38_Agarwal_mugshot.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 14
+  },
+  "A284": {
+    "file": "/players/A284.jpg",
+    "author": "DelwarHossain",
+    "source": "https://commons.wikimedia.org/wiki/File:Shamim_cricketer.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 20
+  },
+  "A299": {
+    "file": "/players/A299.png",
+    "author": "@evermorestation on Twitter",
+    "source": "https://commons.wikimedia.org/wiki/File:Josh_Brown_2023_BBL.png",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 40
+  },
+  "R2": {
+    "file": "/players/R2.jpg",
+    "author": "JaumeBG",
+    "source": "https://commons.wikimedia.org/wiki/File:Anshul_Kamboj.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 0
+  },
+  "R7": {
+    "file": "/players/R7.jpg",
+    "author": "Harrias",
+    "source": "https://commons.wikimedia.org/wiki/File:Jamie_Overton.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": 38
+  },
+  "R15": {
+    "file": "/players/R15.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Sanju_Samson_in_PMO_New_Delhi.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 20
+  },
+  "R17": {
+    "file": "/players/R17.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Shivam_Dube_in_PMO_New_Delhi.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 20
+  },
+  "R18": {
+    "file": "/players/R18.png",
+    "author": "CRICKETNEXT",
+    "source": "https://commons.wikimedia.org/wiki/File:Rajasthan_Royals_player_Shreyas_Gopal_in_a_post-match_presentation_during_2019_Indian_Premier_League.png",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 43
+  },
+  "R22": {
+    "file": "/players/R22.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Axar_Patel_in_PMO_New_Delhi.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 28
+  },
+  "R23": {
+    "file": "/players/R23.png",
+    "author": "Michael Sherman",
+    "source": "https://commons.wikimedia.org/wiki/File:David_Miller_2025_interview_(cropped).png",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "focus": 20
+  },
+  "R24": {
+    "file": "/players/R24.jpg",
+    "author": "Bollywood Hungama",
+    "source": "https://commons.wikimedia.org/wiki/File:KL_Rahul_at_Femina_Miss_India_2018_Grand_Finale_(cropped).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 20
+  },
+  "R25": {
+    "file": "/players/R25.jpg",
+    "author": "David Hollander",
+    "source": "https://commons.wikimedia.org/wiki/File:Kyle_Jamieson_2015_(cropped).jpg",
+    "license": "CC BY 3.0 nz",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/nz/deed.en",
+    "focus": 25
+  },
+  "R26": {
+    "file": "/players/R26.jpg",
+    "author": "Storm machine",
+    "source": "https://commons.wikimedia.org/wiki/File:Lungi_Ngidi_2022.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 4
+  },
+  "R29": {
+    "file": "/players/R29.png",
+    "author": "CRICKETNEXT",
+    "source": "https://commons.wikimedia.org/wiki/File:Prithvi_shaw.png",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 24
+  },
+  "R30": {
+    "file": "/players/R30.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Rishabh_Pant.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 32
+  },
+  "R38": {
+    "file": "/players/R38.jpg",
+    "author": "JaumeBG",
+    "source": "https://commons.wikimedia.org/wiki/File:Glenn_Phillips.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 10
+  },
+  "R43": {
+    "file": "/players/R43.jpg",
+    "author": "Number 10",
+    "source": "https://commons.wikimedia.org/wiki/File:Jos_Buttler_in_2023.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": 20
+  },
+  "R44": {
+    "file": "/players/R44.jpg",
+    "author": "EGilham",
+    "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_2_-_Kagiso_Rabada.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 0
+  },
+  "R47": {
+    "file": "/players/R47.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Mohammad_Siraj_(cropped).jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 20
+  },
+  "R50": {
+    "file": "/players/R50.jpg",
+    "author": "JaumeBG",
+    "source": "https://commons.wikimedia.org/wiki/File:Prasidh_Krishna.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 0
+  },
+  "R51": {
+    "file": "/players/R51.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:4_15_Sai_Kishore.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 6
+  },
+  "R53": {
+    "file": "/players/R53.jpg",
+    "author": "Afghanistan Cricket Board",
+    "source": "https://commons.wikimedia.org/wiki/File:Rashid_Khan.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 44
+  },
+  "R55": {
+    "file": "/players/R55.jpg",
+    "author": "Bollywood Hungama",
+    "source": "https://commons.wikimedia.org/wiki/File:Shubman_Gill_2023_(cropped).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 20
+  },
+  "R57": {
+    "file": "/players/R57.jpg",
+    "author": "Dee03",
+    "source": "https://commons.wikimedia.org/wiki/File:Washington_Sundar.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 0
+  },
+  "R60": {
+    "file": "/players/R60.jpg",
+    "author": "EGilham",
+    "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_4-Cameron_Green-1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 22
+  },
+  "R64": {
+    "file": "/players/R64.jpg",
+    "author": "Kolkata Knight Riders - Official",
+    "source": "https://commons.wikimedia.org/wiki/File:Manish_Pandey_(3).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 30
+  },
+  "R71": {
+    "file": "/players/R71.jpg",
+    "author": "Kolkata Knight Riders - Official",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunil_Narine.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 32
+  },
+  "R75": {
+    "file": "/players/R75.png",
+    "author": "SunrisersIPL",
+    "source": "https://commons.wikimedia.org/wiki/File:Abdul_Samad.png",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 10
+  },
+  "R76": {
+    "file": "/players/R76.png",
+    "author": "Michael Sherman",
+    "source": "https://commons.wikimedia.org/wiki/File:Aiden_Markram_interview_after_WTC_final_2025_(cropped).png",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 22
+  },
+  "R83": {
+    "file": "/players/R83.jpg",
+    "author": "EGilham",
+    "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_3-Josh_Inglis_04.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 25
+  },
+  "R84": {
+    "file": "/players/R84.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuldeep_Yadav_in_PMO_New_Delhi.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 25
+  },
+  "R91": {
+    "file": "/players/R91.jpg",
+    "author": "Number 10",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Prime_Minister_welcomes_the_World_Cup_winning_cricketers_(52764650104)_-_Sam_Curran_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": 20
+  },
+  "R93": {
+    "file": "/players/R93.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Arshdeep_Singh_Family_(Cropped).jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 20
+  },
+  "R96": {
+    "file": "/players/R96.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Jasprit_Bumrah_in_PMO_New_Delhi.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 24
+  },
+  "R99": {
+    "file": "/players/R99.jpg",
+    "author": "NAPARAZZI",
+    "source": "https://commons.wikimedia.org/wiki/File:QUINTON_DE_KOCK_(15681398316).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": 2
+  },
+  "R102": {
+    "file": "/players/R102.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Shri_Rohit_Gurunath_Sharma_(Cropped).jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 25
+  },
+  "R103": {
+    "file": "/players/R103.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:2_40_Ryan_Rickleton.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 20
+  },
+  "R106": {
+    "file": "/players/R106.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Suryakumar_Yadav_in_PMO_New_Delhi.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 26
+  },
+  "R108": {
+    "file": "/players/R108.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:4_20_Will_Jacks.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 4
+  },
+  "R110": {
+    "file": "/players/R110.jpg",
+    "author": "QWisps",
+    "source": "https://commons.wikimedia.org/wiki/File:20261111_Dwarshuis.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 6
+  },
+  "R111": {
+    "file": "/players/R111.jpg",
+    "author": "EGilham",
+    "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_-Cooper_Connolly-1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 16
+  },
+  "R112": {
+    "file": "/players/R112.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Hardik_Pandya_in_PMO_New_Delhi.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 22
+  },
+  "R116": {
+    "file": "/players/R116.jpg",
+    "author": "www.davidmolloyphotography.com from Sydney, Australia",
+    "source": "https://commons.wikimedia.org/wiki/File:2018.01.21.15.22.25-Stoinis_(39081521620).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "focus": 0
+  },
+  "R121": {
+    "file": "/players/R121.jpg",
+    "author": "Bollywood Hungama",
+    "source": "https://commons.wikimedia.org/wiki/File:Shreyas_Iyer_snapped_at_the_airport_(Cropped).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 8
+  },
+  "R127": {
+    "file": "/players/R127.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Yuzvendra_Chahal_in_PMO_New_Delhi.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 20
+  },
+  "R131": {
+    "file": "/players/R131.jpg",
+    "author": "JaumeBG",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhruv_Jurel.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 16
+  },
+  "R133": {
+    "file": "/players/R133.jpg",
+    "author": "BBC News اردو",
+    "source": "https://commons.wikimedia.org/wiki/File:Jofra_Archer_(3).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 20
+  },
+  "R139": {
+    "file": "/players/R139.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:PM_Shri_Narendra_Modi_with_Ravindra_Jadeja_(Cropped).jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 22
+  },
+  "R146": {
+    "file": "/players/R146.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Yashasvi_Jaiswal_in_PMO_New_Delhi.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 28
+  },
+  "R148": {
+    "file": "/players/R148.jpg",
+    "author": "Akshayparmar.gu",
+    "source": "https://commons.wikimedia.org/wiki/File:Bhuvneshwar_kumar_With_Rashid_Zirak_(Bhuvneshwar_Kumar_cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 35
+  },
+  "R149": {
+    "file": "/players/R149.jpg",
+    "author": "JaumeBG",
+    "source": "https://commons.wikimedia.org/wiki/File:Devdutt_Padikkal.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 4
+  },
+  "R150": {
+    "file": "/players/R150.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:1_01_Jacob_Duffy.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 0
+  },
+  "R153": {
+    "file": "/players/R153.jpg",
+    "author": "EGilham",
+    "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1_-_Josh_Hazlewood-1_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 32
+  },
+  "R155": {
+    "file": "/players/R155.jpg",
+    "author": "Bollywood Hungama",
+    "source": "https://commons.wikimedia.org/wiki/File:Krunal_Pandya_and_Hardik_Pandya_(cropped)_(cropped).jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 46
+  },
+  "R157": {
+    "file": "/players/R157.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:2_02_Phil_Salt.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 30
+  },
+  "R161": {
+    "file": "/players/R161.png",
+    "author": "Kolkata Knight Riders",
+    "source": "https://commons.wikimedia.org/wiki/File:Suyash_Sharma.png",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 35
+  },
+  "R163": {
+    "file": "/players/R163.png",
+    "author": "Kolkata Knight Riders",
+    "source": "https://commons.wikimedia.org/wiki/File:Venkatesh_Iyer.png",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "focus": 30
+  },
+  "R165": {
+    "file": "/players/R165.jpg",
+    "author": "Prime Minister's Office",
+    "source": "https://commons.wikimedia.org/wiki/File:Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "focus": 24
+  },
+  "R169": {
+    "file": "/players/R169.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:1_24_Brydon_Carse.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 0
+  },
+  "R174": {
+    "file": "/players/R174.jpg",
+    "author": "Dave Morton",
+    "source": "https://commons.wikimedia.org/wiki/File:2_29_Khaleel_mugshot.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": 20
+  },
+  "R177": {
+    "file": "/players/R177.jpg",
+    "author": "WikiWanderer261",
+    "source": "https://commons.wikimedia.org/wiki/File:Nitish_Kumar_Reddy_BGT_2024_(cropped)_2.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "focus": 0
+  },
+  "R178": {
+    "file": "/players/R178.jpg",
+    "author": "EGilham",
+    "source": "https://commons.wikimedia.org/wiki/File:RSA_vs_AUS_Day_1-47_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 20
+  },
+  "R184": {
+    "file": "/players/R184.jpg",
+    "author": "Dee03",
+    "source": "https://commons.wikimedia.org/wiki/File:T_Natarajan.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": 2
+  }
+}
