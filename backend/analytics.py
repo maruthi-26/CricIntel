@@ -10,7 +10,8 @@ from math import isfinite
 from typing import Any, TypedDict
 
 import numpy as np
-from scipy.linalg import qr
+
+from ._solver import qr_pivots
 
 
 class Player(TypedDict, total=False):
@@ -123,7 +124,7 @@ def decompose(z) -> dict:
                 col *= -1
     k = min(2, rank)
     reduced = z @ vt[:k].T
-    _, _, pivots = qr(z, mode="economic", pivoting=True)
+    pivots = qr_pivots(z)
     total = float(s @ s)
     return {
         "shape": [n, d], "rank": rank, "nullity": d - rank,

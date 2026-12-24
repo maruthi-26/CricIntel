@@ -4,7 +4,8 @@ from collections.abc import Iterable
 from statistics import fmean
 
 import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, milp
+
+from ._solver import Bounds, LinearConstraint, milp
 
 from .analytics import Player, departments, specialist_departments
 

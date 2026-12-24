@@ -6,8 +6,8 @@ from math import ceil
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, milp
-from scipy.sparse import coo_matrix
+
+from ._solver import Bounds, LinearConstraint, coo_matrix, milp
 
 
 def load_rules(path: Path | None = None) -> dict:

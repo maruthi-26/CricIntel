@@ -8,13 +8,9 @@ from functools import lru_cache
 from zipfile import ZipFile
 
 import numpy as np
-import scipy.sparse as sp
-from scipy.linalg import solve
-from scipy.optimize import Bounds, LinearConstraint, milp
-from scipy.sparse.linalg import lsqr
-from scipy.stats import spearmanr
 
 from . import history, store
+from ._solver import Bounds, LinearConstraint, milp, spearman_rho
 from .planner import RULES
 
 TRAIN_CUTOFF = "2024-12-31"
@@ -349,7 +345,7 @@ def _fit_and_predict(
     # Ridge via positive-definite normal equations.
     d = z_train.shape[1]
     gram = z_train.T @ z_train + alpha * np.eye(d)
-    ridge_w = solve(gram, z_train.T @ y_centered, assume_a="pos")
+    ridge_w = np.linalg.solve(gram, z_train.T @ y_centered)
     y_ridge = y_mean + z_test @ ridge_w
     return y_ols, y_ridge
 
@@ -374,14 +370,14 @@ def _fit_residual_ridge(
 
     d = z_train.shape[1]
     gram = z_train.T @ z_train + alpha * np.eye(d)
-    ridge_w = solve(gram, z_train.T @ y_centered, assume_a="pos")
+    ridge_w = np.linalg.solve(gram, z_train.T @ y_centered)
     y_ridge = base_test + z_test @ ridge_w
     return y_ols, y_ridge
 
 
 def _metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
     err = y_true - y_pred
-    rho = spearmanr(y_true, y_pred).statistic if len(y_true) >= 3 else 0.0
+    rho = spearman_rho(y_true, y_pred)
     return {
         "mae": round(float(np.mean(np.abs(err))), 4),
         "rmse": round(float(np.sqrt(np.mean(err**2))), 4),
@@ -584,6 +580,30 @@ def run_evaluation(config: dict | None = None) -> dict:
     return _cached_eval(history.manifest()["version"])
 
 
+def _solve_context_ridge_schur(
+    c_i: np.ndarray,
+    p_i: np.ndarray,
+    w: np.ndarray,
+    y: np.ndarray,
+    nc: int,
+    np_: int,
+    k_player: float,
+) -> np.ndarray:
+    """Solve exact two-way fixed-effects Ridge via Schur complement in pure NumPy."""
+    d_c = np.bincount(c_i, weights=w, minlength=nc) + 1.0
+    d_p = np.bincount(p_i, weights=w, minlength=np_) + k_player
+    inv_d = 1.0 / d_p
+    B = np.zeros((nc, np_), dtype=float)
+    np.add.at(B, (c_i, p_i), w)
+    wy = w * y
+    rhs_c = np.bincount(c_i, weights=wy, minlength=nc)
+    rhs_p = np.bincount(p_i, weights=wy, minlength=np_)
+    B_inv = B * inv_d[None, :]
+    schur = np.diag(d_c) - B_inv @ B.T
+    beta_c = np.linalg.solve(schur, rhs_c - B_inv @ rhs_p)
+    return inv_d * (rhs_p - B.T @ beta_c)
+
+
 def _fit_context_ridge_ratings(
     df: dict[str, np.ndarray],
     asof_str: str,
@@ -625,21 +645,8 @@ def _fit_context_ridge_ratings(
     sb_balls = np.concatenate(b_balls)
     wb = np.concatenate(b_wd) * sb_balls
     nb, ncb, npb = len(sb_balls), len(cb_keys), len(pb_keys)
-    xb = sp.hstack(
-        [
-            sp.csr_matrix((np.ones(nb), (np.arange(nb), cb_i)), shape=(nb, ncb)),
-            sp.csr_matrix((np.ones(nb), (np.arange(nb), pb_i)), shape=(nb, npb)),
-        ]
-    ).tocsr()
-    pen_b = np.r_[np.full(ncb, 1.0), np.full(npb, k_bat)]
-    wb_diag = sp.diags(np.sqrt(wb))
     yb = (np.concatenate(b_runs) - 16.0 * np.concatenate(b_outs)) / sb_balls
-    coef_b = lsqr(
-        sp.vstack([wb_diag @ xb, sp.diags(np.sqrt(pen_b))]),
-        np.r_[np.sqrt(wb) * yb, np.zeros(ncb + npb)],
-        iter_lim=400,
-    )[0]
-    bat_vals = coef_b[ncb:]
+    bat_vals = _solve_context_ridge_schur(cb_i, pb_i, wb, yb, ncb, npb, k_bat)
     ipl_b = np.concatenate(b_ipl)
     bat_center = float(np.average(bat_vals[pb_i[ipl_b]], weights=wb[ipl_b])) if ipl_b.any() else 0.0
     bat_vals = bat_vals - bat_center
@@ -664,21 +671,8 @@ def _fit_context_ridge_ratings(
     so_balls = np.concatenate(o_balls)
     wo = np.concatenate(o_wd) * so_balls
     no, nco, npo = len(so_balls), len(co_keys), len(po_keys)
-    xo = sp.hstack(
-        [
-            sp.csr_matrix((np.ones(no), (np.arange(no), co_i)), shape=(no, nco)),
-            sp.csr_matrix((np.ones(no), (np.arange(no), po_i)), shape=(no, npo)),
-        ]
-    ).tocsr()
-    pen_o = np.r_[np.full(nco, 1.0), np.full(npo, k_bowl)]
-    wo_diag = sp.diags(np.sqrt(wo))
     yo = -(np.concatenate(o_conc) - 16.0 * np.concatenate(o_wkts)) / so_balls
-    coef_o = lsqr(
-        sp.vstack([wo_diag @ xo, sp.diags(np.sqrt(pen_o))]),
-        np.r_[np.sqrt(wo) * yo, np.zeros(nco + npo)],
-        iter_lim=400,
-    )[0]
-    bowl_vals = coef_o[nco:]
+    bowl_vals = _solve_context_ridge_schur(co_i, po_i, wo, yo, nco, npo, k_bowl)
     ipl_o = np.concatenate(o_ipl)
     bowl_center = float(np.average(bowl_vals[po_i[ipl_o]], weights=wo[ipl_o])) if ipl_o.any() else 0.0
     bowl_vals = bowl_vals - bowl_center

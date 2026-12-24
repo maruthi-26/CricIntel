@@ -9,10 +9,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, milp
-from scipy.sparse import coo_matrix
 
 from . import manager, needs, planner, store
+from ._solver import Bounds, LinearConstraint, coo_matrix, milp
 
 PRICES_CSV = store.DATA / "auction-2026-prices.csv"
 BLOCKED_SOCIAL_HOSTS = frozenset(
