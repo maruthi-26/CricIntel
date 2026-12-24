@@ -1,11 +1,13 @@
 """Chronological held-out evaluation comparing empirical-Bayes baseline vs OLS/Ridge."""
 
+import csv
+import io
 import json
+from datetime import date, timedelta
 from functools import lru_cache
 from zipfile import ZipFile
 
 import numpy as np
-import pandas as pd
 import scipy.sparse as sp
 from scipy.linalg import solve
 from scipy.optimize import Bounds, LinearConstraint, milp
@@ -66,162 +68,260 @@ def _extra_t20_version() -> str:
         return str(json.loads(archive.read("manifest.json")).get("csv_sha256", "extra"))[:12]
 
 
-def _load_matches(competitions: tuple[str, ...] = COMPETITIONS) -> pd.DataFrame:
-    frames = []
+_STR_COLS = ("player", "id", "date", "competition")
+_NUM_COLS = (
+    "position",
+    "innings",
+    "runs",
+    "balls",
+    "dismissals",
+    "fours",
+    "sixes",
+    "bowl_balls",
+    "wickets",
+    "conceded",
+    "spells",
+    "powerplay_runs",
+    "powerplay_balls",
+    "powerplay_dismissals",
+    "powerplay_bowl_balls",
+    "powerplay_wickets",
+    "powerplay_conceded",
+    "middle_runs",
+    "middle_balls",
+    "middle_dismissals",
+    "middle_bowl_balls",
+    "middle_wickets",
+    "middle_conceded",
+    "death_runs",
+    "death_balls",
+    "death_dismissals",
+    "death_bowl_balls",
+    "death_wickets",
+    "death_conceded",
+)
+
+
+def _read_csv_dict(stream, default_comp: str | None = None) -> dict[str, np.ndarray]:
+    cols: dict[str, list] = {k: [] for k in (*_STR_COLS, *_NUM_COLS)}
+    reader = csv.DictReader(io.TextIOWrapper(stream, encoding="utf-8"))
+    for row in reader:
+        cols["player"].append(row["player"])
+        cols["id"].append(row["id"])
+        cols["date"].append(row["date"])
+        comp = default_comp if default_comp is not None else (row.get("league") or "OtherT20")
+        cols["competition"].append(comp)
+        for k in _NUM_COLS:
+            cols[k].append(int(row[k]))
+    out: dict[str, np.ndarray] = {}
+    for k in _STR_COLS:
+        out[k] = np.array(cols[k], dtype=object)
+    for k in _NUM_COLS:
+        out[k] = np.array(cols[k], dtype=np.int64)
+    return out
+
+
+def _concat_dicts(parts: list[dict[str, np.ndarray]]) -> dict[str, np.ndarray]:
+    return {k: np.concatenate([p[k] for p in parts]) for k in (*_STR_COLS, *_NUM_COLS)}
+
+
+def _slice_dict(data: dict[str, np.ndarray], mask: np.ndarray) -> dict[str, np.ndarray]:
+    return {k: v[mask] for k, v in data.items()}
+
+
+def _load_matches(competitions: tuple[str, ...] = COMPETITIONS) -> dict[str, np.ndarray]:
+    parts = []
     with ZipFile(history.ARCHIVE) as archive:
         for comp in competitions:
             with archive.open(f"{comp}.csv") as stream:
-                df = pd.read_csv(
-                    stream,
-                    dtype={"player": str, "id": str, "date": str},
-                    keep_default_na=False,
-                )
-            df["competition"] = comp
-            frames.append(df)
-    return pd.concat(frames, ignore_index=True)
+                parts.append(_read_csv_dict(stream, default_comp=comp))
+    return _concat_dicts(parts)
 
 
-def _load_context_matches() -> pd.DataFrame:
+def _load_context_matches() -> dict[str, np.ndarray]:
     """Load core IPL/T20I/SMAT matches plus compact Cricsheet T20 league archive when present."""
     base = _load_matches(COMPETITIONS)
     if not EXTRA_T20.exists():
         return base
     with ZipFile(EXTRA_T20) as archive, archive.open("OTHER_T20.csv") as stream:
-        extra = pd.read_csv(
-            stream,
-            dtype={"player": str, "id": str, "date": str, "league": str},
-            keep_default_na=False,
-        )
-    extra["competition"] = extra["league"].replace("", "OtherT20")
-    return pd.concat([base, extra.drop(columns=["league"])], ignore_index=True)
+        extra = _read_csv_dict(stream, default_comp=None)
+    return _concat_dicts([base, extra])
 
 
-def _aggregate_batting(df: pd.DataFrame, min_balls: int) -> pd.DataFrame:
-    sub = df[df["balls"] > 0]
-    if sub.empty:
-        return pd.DataFrame()
-    grp = sub.groupby("player", sort=True)
-    agg = grp.agg(
-        innings=("innings", "sum"),
-        balls=("balls", "sum"),
-        runs=("runs", "sum"),
-        dismissals=("dismissals", "sum"),
-        fours=("fours", "sum"),
-        sixes=("sixes", "sum"),
-        pos_sum=("position", "sum"),
-        ipl_balls=("balls", lambda s: int(s[sub.loc[s.index, "competition"] == "IPL"].sum())),
-    )
-    agg["openings"] = sub["position"].isin([1, 2]).groupby(sub["player"]).sum()
-    agg = agg[agg["balls"] >= min_balls].copy()
-    if agg.empty:
-        return agg
-    agg["sr"] = 100.0 * agg["runs"] / agg["balls"]
-    agg["boundary_rate"] = 100.0 * (agg["fours"] + agg["sixes"]) / agg["balls"]
-    agg["dismissal_rate"] = 100.0 * agg["dismissals"] / agg["balls"]
-    agg["mean_pos"] = agg["pos_sum"] / np.maximum(1, agg["innings"])
-    agg["ipl_share"] = agg["ipl_balls"] / agg["balls"]
-    agg["bat_role"] = np.where(
-        agg["openings"] >= np.maximum(1, 0.5 * agg["innings"]),
+def _aggregate_batting(df: dict[str, np.ndarray], min_balls: int) -> dict[str, np.ndarray]:
+    mask = df["balls"] > 0
+    if not mask.any():
+        return {}
+    sub = _slice_dict(df, mask)
+    players, inv = np.unique(sub["player"], return_inverse=True)
+    balls = np.bincount(inv, weights=sub["balls"]).astype(np.float64)
+    keep = balls >= min_balls
+    if not keep.any():
+        return {}
+    innings = np.bincount(inv, weights=sub["innings"]).astype(np.float64)[keep]
+    runs = np.bincount(inv, weights=sub["runs"]).astype(np.float64)[keep]
+    dismissals = np.bincount(inv, weights=sub["dismissals"]).astype(np.float64)[keep]
+    fours = np.bincount(inv, weights=sub["fours"]).astype(np.float64)[keep]
+    sixes = np.bincount(inv, weights=sub["sixes"]).astype(np.float64)[keep]
+    pos_sum = np.bincount(inv, weights=sub["position"]).astype(np.float64)[keep]
+    ipl_mask = (sub["competition"] == "IPL").astype(np.float64)
+    ipl_balls = np.bincount(inv, weights=sub["balls"] * ipl_mask).astype(np.float64)[keep]
+    open_mask = np.isin(sub["position"], [1, 2]).astype(np.float64)
+    openings = np.bincount(inv, weights=open_mask).astype(np.float64)[keep]
+    balls = balls[keep]
+
+    sr = 100.0 * runs / balls
+    boundary_rate = 100.0 * (fours + sixes) / balls
+    dismissal_rate = 100.0 * dismissals / balls
+    mean_pos = pos_sum / np.maximum(1.0, innings)
+    ipl_share = ipl_balls / balls
+    bat_role = np.where(
+        openings >= np.maximum(1.0, 0.5 * innings),
         "opener",
-        np.where(agg["mean_pos"] > 5.0, "finisher", "middle"),
+        np.where(mean_pos > 5.0, "finisher", "middle"),
     )
-    return agg
+    pids = players[keep]
+    return {
+        "player": pids,
+        "index_map": {str(p): i for i, p in enumerate(pids)},
+        "innings": innings,
+        "balls": balls,
+        "sr": sr,
+        "boundary_rate": boundary_rate,
+        "dismissal_rate": dismissal_rate,
+        "mean_pos": mean_pos,
+        "ipl_share": ipl_share,
+        "bat_role": bat_role,
+    }
 
 
-def _aggregate_bowling(df: pd.DataFrame, min_balls: int) -> pd.DataFrame:
-    sub = df[df["bowl_balls"] > 0]
-    if sub.empty:
-        return pd.DataFrame()
-    grp = sub.groupby("player", sort=True)
-    agg = grp.agg(
-        spells=("spells", "sum"),
-        bowl_balls=("bowl_balls", "sum"),
-        conceded=("conceded", "sum"),
-        wickets=("wickets", "sum"),
-        pp_balls=("powerplay_bowl_balls", "sum"),
-        mid_balls=("middle_bowl_balls", "sum"),
-        death_balls=("death_bowl_balls", "sum"),
-        ipl_balls=("bowl_balls", lambda s: int(s[sub.loc[s.index, "competition"] == "IPL"].sum())),
-    )
-    agg = agg[agg["bowl_balls"] >= min_balls].copy()
-    if agg.empty:
-        return agg
-    agg["economy"] = 6.0 * agg["conceded"] / agg["bowl_balls"]
-    agg["wicket_rate"] = 100.0 * agg["wickets"] / agg["bowl_balls"]
-    agg["pp_share"] = agg["pp_balls"] / agg["bowl_balls"]
-    agg["death_share"] = agg["death_balls"] / agg["bowl_balls"]
-    agg["ipl_share"] = agg["ipl_balls"] / agg["bowl_balls"]
-    agg["bowl_role"] = np.where(
-        agg["death_share"] >= 0.30,
+def _aggregate_bowling(df: dict[str, np.ndarray], min_balls: int) -> dict[str, np.ndarray]:
+    mask = df["bowl_balls"] > 0
+    if not mask.any():
+        return {}
+    sub = _slice_dict(df, mask)
+    players, inv = np.unique(sub["player"], return_inverse=True)
+    bowl_balls = np.bincount(inv, weights=sub["bowl_balls"]).astype(np.float64)
+    keep = bowl_balls >= min_balls
+    if not keep.any():
+        return {}
+    spells = np.bincount(inv, weights=sub["spells"]).astype(np.float64)[keep]
+    conceded = np.bincount(inv, weights=sub["conceded"]).astype(np.float64)[keep]
+    wickets = np.bincount(inv, weights=sub["wickets"]).astype(np.float64)[keep]
+    pp_balls = np.bincount(inv, weights=sub["powerplay_bowl_balls"]).astype(np.float64)[keep]
+    death_balls = np.bincount(inv, weights=sub["death_bowl_balls"]).astype(np.float64)[keep]
+    ipl_mask = (sub["competition"] == "IPL").astype(np.float64)
+    ipl_balls = np.bincount(inv, weights=sub["bowl_balls"] * ipl_mask).astype(np.float64)[keep]
+    bowl_balls = bowl_balls[keep]
+
+    economy = 6.0 * conceded / bowl_balls
+    wicket_rate = 100.0 * wickets / bowl_balls
+    pp_share = pp_balls / bowl_balls
+    death_share = death_balls / bowl_balls
+    ipl_share = ipl_balls / bowl_balls
+    bowl_role = np.where(
+        death_share >= 0.30,
         "death",
-        np.where(agg["pp_share"] >= 0.40, "powerplay", "middle"),
+        np.where(pp_share >= 0.40, "powerplay", "middle"),
     )
-    return agg
+    pids = players[keep]
+    return {
+        "player": pids,
+        "index_map": {str(p): i for i, p in enumerate(pids)},
+        "spells": spells,
+        "bowl_balls": bowl_balls,
+        "economy": economy,
+        "wicket_rate": wicket_rate,
+        "pp_share": pp_share,
+        "death_share": death_share,
+        "ipl_share": ipl_share,
+        "bowl_role": bowl_role,
+    }
+
+
+def _slice_agg(agg: dict[str, np.ndarray], idx: np.ndarray) -> dict[str, np.ndarray]:
+    pids = agg["player"][idx]
+    out = {k: v[idx] for k, v in agg.items() if k not in ("player", "index_map")}
+    out["player"] = pids
+    out["index_map"] = {str(p): i for i, p in enumerate(pids)}
+    return out
+
+
+def _align_aggs(
+    hist: dict[str, np.ndarray], tgt: dict[str, np.ndarray]
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
+    common = [str(p) for p in hist["player"] if str(p) in tgt["index_map"]]
+    h_idx = np.array([hist["index_map"][p] for p in common], dtype=np.int64)
+    t_idx = np.array([tgt["index_map"][p] for p in common], dtype=np.int64)
+    return _slice_agg(hist, h_idx), _slice_agg(tgt, t_idx)
 
 
 def _eb_shrink_batting(
-    hist: pd.DataFrame, prior_balls: int, ready_innings: int
+    hist: dict[str, np.ndarray], prior_balls: int, ready_innings: int
 ) -> tuple[np.ndarray, dict[str, float]]:
-    qualified = hist[hist["innings"] >= ready_innings]
-    global_mean = float(qualified["sr"].mean()) if not qualified.empty else float(hist["sr"].mean())
-    role_means = (
-        qualified.groupby("bat_role")["sr"].mean().to_dict()
-        if not qualified.empty
-        else hist.groupby("bat_role")["sr"].mean().to_dict()
-    )
-    prior_series = hist["bat_role"].map(lambda r: role_means.get(r, global_mean)).to_numpy(dtype=float)
-    balls = hist["balls"].to_numpy(dtype=float)
+    q_mask = hist["innings"] >= ready_innings
+    ref_roles = hist["bat_role"][q_mask] if q_mask.any() else hist["bat_role"]
+    ref_sr = hist["sr"][q_mask] if q_mask.any() else hist["sr"]
+    global_mean = float(ref_sr.mean())
+    role_means = {
+        str(r): float(ref_sr[ref_roles == r].mean())
+        for r in np.unique(ref_roles)
+    }
+    prior_series = np.array([role_means.get(str(r), global_mean) for r in hist["bat_role"]], dtype=float)
+    balls = hist["balls"]
     w = balls / (balls + prior_balls)
-    pred = prior_series + w * (hist["sr"].to_numpy(dtype=float) - prior_series)
-    return pred, {k: float(v) for k, v in role_means.items()}
+    pred = prior_series + w * (hist["sr"] - prior_series)
+    return pred, role_means
 
 
 def _eb_shrink_bowling(
-    hist: pd.DataFrame, prior_balls: int, ready_innings: int
+    hist: dict[str, np.ndarray], prior_balls: int, ready_innings: int
 ) -> tuple[np.ndarray, dict[str, float]]:
-    qualified = hist[hist["spells"] >= ready_innings]
-    global_mean = float(qualified["economy"].mean()) if not qualified.empty else float(hist["economy"].mean())
-    role_means = (
-        qualified.groupby("bowl_role")["economy"].mean().to_dict()
-        if not qualified.empty
-        else hist.groupby("bowl_role")["economy"].mean().to_dict()
-    )
-    prior_series = hist["bowl_role"].map(lambda r: role_means.get(r, global_mean)).to_numpy(dtype=float)
-    balls = hist["bowl_balls"].to_numpy(dtype=float)
+    q_mask = hist["spells"] >= ready_innings
+    ref_roles = hist["bowl_role"][q_mask] if q_mask.any() else hist["bowl_role"]
+    ref_econ = hist["economy"][q_mask] if q_mask.any() else hist["economy"]
+    global_mean = float(ref_econ.mean())
+    role_means = {
+        str(r): float(ref_econ[ref_roles == r].mean())
+        for r in np.unique(ref_roles)
+    }
+    prior_series = np.array([role_means.get(str(r), global_mean) for r in hist["bowl_role"]], dtype=float)
+    balls = hist["bowl_balls"]
     w = balls / (balls + prior_balls)
-    pred = prior_series + w * (hist["economy"].to_numpy(dtype=float) - prior_series)
-    return pred, {k: float(v) for k, v in role_means.items()}
+    pred = prior_series + w * (hist["economy"] - prior_series)
+    return pred, role_means
 
 
 def _bat_features(
-    hist: pd.DataFrame, eb_pred: np.ndarray, bat_map: dict[str, float] | None = None
+    hist: dict[str, np.ndarray], eb_pred: np.ndarray, bat_map: dict[str, float] | None = None
 ) -> np.ndarray:
+    del eb_pred
     cr = np.array(
-        [(bat_map or {}).get(str(pid), 0.0) * 100.0 for pid in hist.index],
+        [(bat_map or {}).get(str(pid), 0.0) * 100.0 for pid in hist["player"]],
         dtype=float,
     )
     return np.column_stack(
         [
             cr,
-            hist["boundary_rate"].to_numpy(dtype=float),
-            hist["dismissal_rate"].to_numpy(dtype=float),
-            hist["mean_pos"].to_numpy(dtype=float),
-            np.log1p(hist["balls"].to_numpy(dtype=float)),
-            hist["ipl_share"].to_numpy(dtype=float),
+            hist["boundary_rate"],
+            hist["dismissal_rate"],
+            hist["mean_pos"],
+            np.log1p(hist["balls"]),
+            hist["ipl_share"],
         ]
     )
 
 
-def _bowl_features(hist: pd.DataFrame, eb_pred: np.ndarray) -> np.ndarray:
+def _bowl_features(hist: dict[str, np.ndarray], eb_pred: np.ndarray) -> np.ndarray:
     return np.column_stack(
         [
             eb_pred,
-            hist["economy"].to_numpy(dtype=float),
-            hist["wicket_rate"].to_numpy(dtype=float),
-            hist["pp_share"].to_numpy(dtype=float),
-            hist["death_share"].to_numpy(dtype=float),
-            np.log1p(hist["bowl_balls"].to_numpy(dtype=float)),
-            hist["ipl_share"].to_numpy(dtype=float),
+            hist["economy"],
+            hist["wicket_rate"],
+            hist["pp_share"],
+            hist["death_share"],
+            np.log1p(hist["bowl_balls"]),
+            hist["ipl_share"],
         ]
     )
 
@@ -290,7 +390,7 @@ def _metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
 
 
 def _evaluate_batting(
-    df: pd.DataFrame, config: dict, *, alpha: float = 500.0
+    df: dict[str, np.ndarray], config: dict, *, alpha: float = 500.0
 ) -> dict:
     min_balls = config["min_role_balls"]
     prior_balls = config["shrinkage_prior_innings"] * config["min_bat_balls_per_innings"]
@@ -301,26 +401,24 @@ def _evaluate_batting(
     bat_test_ctx, _, _, _, _, _ = _fit_context_ridge_ratings(all_df, TRAIN_CUTOFF)
 
     # Fit stage strictly inside pre-2025 window (features <= 2022-12-31 -> targets 2023..2024).
-    fit_hist = _aggregate_batting(df[df["date"] <= FIT_SPLIT], min_balls)
+    fit_hist = _aggregate_batting(_slice_dict(df, df["date"] <= FIT_SPLIT), min_balls)
     fit_tgt = _aggregate_batting(
-        df[(df["date"] > FIT_SPLIT) & (df["date"] <= TRAIN_CUTOFF)], min_balls
+        _slice_dict(df, (df["date"] > FIT_SPLIT) & (df["date"] <= TRAIN_CUTOFF)), min_balls
     )
-    fit_ids = fit_hist.index.intersection(fit_tgt.index)
-    fit_hist, fit_tgt = fit_hist.loc[fit_ids], fit_tgt.loc[fit_ids]
+    fit_hist, fit_tgt = _align_aggs(fit_hist, fit_tgt)
     fit_eb, _ = _eb_shrink_batting(fit_hist, prior_balls, ready_inn)
     x_train = _bat_features(fit_hist, fit_eb, bat_fit_ctx)
-    y_train_resid = fit_tgt["sr"].to_numpy(dtype=float) - fit_eb
+    y_train_resid = fit_tgt["sr"] - fit_eb
 
     # Test stage (features <= 2024-12-31 -> targets 2025-01-01..2026-12-15).
-    test_hist = _aggregate_batting(df[df["date"] <= TRAIN_CUTOFF], min_balls)
+    test_hist = _aggregate_batting(_slice_dict(df, df["date"] <= TRAIN_CUTOFF), min_balls)
     test_tgt = _aggregate_batting(
-        df[(df["date"] >= TEST_START) & (df["date"] <= TEST_END)], min_balls
+        _slice_dict(df, (df["date"] >= TEST_START) & (df["date"] <= TEST_END)), min_balls
     )
-    test_ids = test_hist.index.intersection(test_tgt.index)
-    test_hist, test_tgt = test_hist.loc[test_ids], test_tgt.loc[test_ids]
+    test_hist, test_tgt = _align_aggs(test_hist, test_tgt)
     base_pred, role_means = _eb_shrink_batting(test_hist, prior_balls, ready_inn)
     x_test = _bat_features(test_hist, base_pred, bat_test_ctx)
-    y_test = test_tgt["sr"].to_numpy(dtype=float)
+    y_test = test_tgt["sr"]
 
     ols_pred, ridge_pred = _fit_residual_ridge(
         x_train, y_train_resid, x_test, base_pred, alpha=alpha
@@ -330,13 +428,22 @@ def _evaluate_batting(
     ridge_m = _metrics(y_test, ridge_pred)
 
     ipl_tgt = _aggregate_batting(
-        df[(df["competition"] == "IPL") & (df["date"] >= TEST_START) & (df["date"] <= TEST_END)],
+        _slice_dict(
+            df,
+            (df["competition"] == "IPL") & (df["date"] >= TEST_START) & (df["date"] <= TEST_END),
+        ),
         min_balls,
     )
-    ipl_mask = test_hist.index.isin(ipl_tgt.index)
-    ipl_y = ipl_tgt.loc[test_hist.index[ipl_mask], "sr"].to_numpy(dtype=float)
-    ipl_base = _metrics(ipl_y, base_pred[ipl_mask])
-    ipl_ridge = _metrics(ipl_y, ridge_pred[ipl_mask])
+    ipl_pairs = [
+        (test_hist["index_map"][str(p)], ipl_tgt["index_map"][str(p)])
+        for p in test_hist["player"]
+        if str(p) in ipl_tgt["index_map"]
+    ]
+    t_idx = np.array([a for a, _ in ipl_pairs], dtype=np.int64)
+    i_idx = np.array([b for _, b in ipl_pairs], dtype=np.int64)
+    ipl_y = ipl_tgt["sr"][i_idx]
+    ipl_base = _metrics(ipl_y, base_pred[t_idx])
+    ipl_ridge = _metrics(ipl_y, ridge_pred[t_idx])
 
     beats = bool(ridge_m["mae"] < base_m["mae"] and ridge_m["rmse"] < base_m["rmse"])
     return {
@@ -356,31 +463,29 @@ def _evaluate_batting(
 
 
 def _evaluate_bowling(
-    df: pd.DataFrame, config: dict, *, alpha: float = 25.0
+    df: dict[str, np.ndarray], config: dict, *, alpha: float = 25.0
 ) -> dict:
     min_balls = config["min_role_balls"]
     prior_balls = config["shrinkage_prior_innings"] * config["min_bowl_balls_per_spell"]
     ready_inn = config["ready_innings"]
 
-    fit_hist = _aggregate_bowling(df[df["date"] <= FIT_SPLIT], min_balls)
+    fit_hist = _aggregate_bowling(_slice_dict(df, df["date"] <= FIT_SPLIT), min_balls)
     fit_tgt = _aggregate_bowling(
-        df[(df["date"] > FIT_SPLIT) & (df["date"] <= TRAIN_CUTOFF)], min_balls
+        _slice_dict(df, (df["date"] > FIT_SPLIT) & (df["date"] <= TRAIN_CUTOFF)), min_balls
     )
-    fit_ids = fit_hist.index.intersection(fit_tgt.index)
-    fit_hist, fit_tgt = fit_hist.loc[fit_ids], fit_tgt.loc[fit_ids]
+    fit_hist, fit_tgt = _align_aggs(fit_hist, fit_tgt)
     fit_eb, _ = _eb_shrink_bowling(fit_hist, prior_balls, ready_inn)
     x_train = _bowl_features(fit_hist, fit_eb)
-    y_train = fit_tgt["economy"].to_numpy(dtype=float)
+    y_train = fit_tgt["economy"]
 
-    test_hist = _aggregate_bowling(df[df["date"] <= TRAIN_CUTOFF], min_balls)
+    test_hist = _aggregate_bowling(_slice_dict(df, df["date"] <= TRAIN_CUTOFF), min_balls)
     test_tgt = _aggregate_bowling(
-        df[(df["date"] >= TEST_START) & (df["date"] <= TEST_END)], min_balls
+        _slice_dict(df, (df["date"] >= TEST_START) & (df["date"] <= TEST_END)), min_balls
     )
-    test_ids = test_hist.index.intersection(test_tgt.index)
-    test_hist, test_tgt = test_hist.loc[test_ids], test_tgt.loc[test_ids]
+    test_hist, test_tgt = _align_aggs(test_hist, test_tgt)
     base_pred, role_means = _eb_shrink_bowling(test_hist, prior_balls, ready_inn)
     x_test = _bowl_features(test_hist, base_pred)
-    y_test = test_tgt["economy"].to_numpy(dtype=float)
+    y_test = test_tgt["economy"]
 
     ols_pred, ridge_pred = _fit_and_predict(x_train, y_train, x_test, alpha=alpha)
     base_m = _metrics(y_test, base_pred)
@@ -388,13 +493,22 @@ def _evaluate_bowling(
     ridge_m = _metrics(y_test, ridge_pred)
 
     ipl_tgt = _aggregate_bowling(
-        df[(df["competition"] == "IPL") & (df["date"] >= TEST_START) & (df["date"] <= TEST_END)],
+        _slice_dict(
+            df,
+            (df["competition"] == "IPL") & (df["date"] >= TEST_START) & (df["date"] <= TEST_END),
+        ),
         min_balls,
     )
-    ipl_mask = test_hist.index.isin(ipl_tgt.index)
-    ipl_y = ipl_tgt.loc[test_hist.index[ipl_mask], "economy"].to_numpy(dtype=float)
-    ipl_base = _metrics(ipl_y, base_pred[ipl_mask])
-    ipl_ridge = _metrics(ipl_y, ridge_pred[ipl_mask])
+    ipl_pairs = [
+        (test_hist["index_map"][str(p)], ipl_tgt["index_map"][str(p)])
+        for p in test_hist["player"]
+        if str(p) in ipl_tgt["index_map"]
+    ]
+    t_idx = np.array([a for a, _ in ipl_pairs], dtype=np.int64)
+    i_idx = np.array([b for _, b in ipl_pairs], dtype=np.int64)
+    ipl_y = ipl_tgt["economy"][i_idx]
+    ipl_base = _metrics(ipl_y, base_pred[t_idx])
+    ipl_ridge = _metrics(ipl_y, ridge_pred[t_idx])
 
     beats = bool(ridge_m["mae"] < base_m["mae"] and ridge_m["rmse"] < base_m["rmse"])
     return {
@@ -416,9 +530,9 @@ def _evaluate_bowling(
 @lru_cache(maxsize=2)
 def _cached_eval(version: str) -> dict:
     df = _load_matches(COMPETITIONS)
-    train_dates = df[df["date"] <= TRAIN_CUTOFF]["date"]
-    test_dates = df[(df["date"] >= TEST_START) & (df["date"] <= TEST_END)]["date"]
-    if train_dates.empty or test_dates.empty:
+    train_dates = df["date"][df["date"] <= TRAIN_CUTOFF]
+    test_dates = df["date"][(df["date"] >= TEST_START) & (df["date"] <= TEST_END)]
+    if not len(train_dates) or not len(test_dates):
         raise ValueError("Insufficient matches for chronological evaluation")
     if train_dates.max() > TRAIN_CUTOFF or test_dates.min() < TEST_START or test_dates.max() > TEST_END:
         raise ValueError("Chronological boundary violation")
@@ -471,7 +585,7 @@ def run_evaluation(config: dict | None = None) -> dict:
 
 
 def _fit_context_ridge_ratings(
-    df: pd.DataFrame,
+    df: dict[str, np.ndarray],
     asof_str: str,
     *,
     half_life_days: float = 600.0,
@@ -480,40 +594,37 @@ def _fit_context_ridge_ratings(
     k_bowl: float = 700.0,
 ) -> tuple[dict[str, float], dict[str, float], dict[str, float], dict[str, float], float, float]:
     """Fit recency-weighted, competition/phase-adjusted Ridge runs-above-par models strictly <= asof_str."""
-    sub = df[df["date"] <= asof_str].copy()
-    if sub.empty or sub["date"].max() > asof_str:
+    pre_mask = df["date"] <= asof_str
+    if not pre_mask.any() or df["date"][pre_mask].max() > asof_str:
         raise ValueError("Context-Ridge evidence violates cutoff boundary")
-    asof = pd.Timestamp(asof_str)
-    sub["dt"] = pd.to_datetime(sub["date"])
-    sub = sub[sub["dt"] >= asof - pd.Timedelta(days=window_days)].copy()
-    sub["yr"] = sub["date"].str[:4]
-    days = np.maximum(0.0, (asof - sub["dt"]).dt.days.to_numpy(dtype=float))
-    comp_w = sub["competition"].map(_COMP_WEIGHTS).fillna(0.55).to_numpy(dtype=float)
-    sub["w_decay"] = (0.5 ** (days / half_life_days)) * comp_w
+    asof = date.fromisoformat(asof_str)
+    win_start = (asof - timedelta(days=window_days)).isoformat()
+    sub = _slice_dict(df, pre_mask & (df["date"] >= win_start))
+    asof_ord = asof.toordinal()
+    days = np.array([max(0.0, float(asof_ord - date.fromisoformat(d).toordinal())) for d in sub["date"]], dtype=float)
+    comp_w = np.array([_COMP_WEIGHTS.get(str(c), 0.55) for c in sub["competition"]], dtype=float)
+    w_decay = (0.5 ** (days / half_life_days)) * comp_w
+    yrs = np.array([d[:4] for d in sub["date"]], dtype=object)
+    is_ipl_row = sub["competition"] == "IPL"
 
     # 1. Batting run value above league-year-phase context (wicket penalty 16 runs).
-    bat_parts = []
+    b_players, b_ctx, b_balls, b_runs, b_outs, b_wd, b_ipl = [], [], [], [], [], [], []
     for ph in ("powerplay", "middle", "death"):
-        p_sub = sub[sub[f"{ph}_balls"] > 0]
-        if not p_sub.empty:
-            bat_parts.append(
-                pd.DataFrame(
-                    {
-                        "player": p_sub["player"].to_numpy(),
-                        "ctx": (p_sub["competition"] + "_" + p_sub["yr"] + f"_{ph}").to_numpy(),
-                        "balls": p_sub[f"{ph}_balls"].to_numpy(dtype=float),
-                        "runs": p_sub[f"{ph}_runs"].to_numpy(dtype=float),
-                        "outs": p_sub[f"{ph}_dismissals"].to_numpy(dtype=float),
-                        "w_decay": p_sub["w_decay"].to_numpy(dtype=float),
-                        "is_ipl": (p_sub["competition"] == "IPL").to_numpy(),
-                    }
-                )
-            )
-    sb = pd.concat(bat_parts, ignore_index=True)
-    cb_i, cb_keys = pd.factorize(sb["ctx"])
-    pb_i, pb_keys = pd.factorize(sb["player"])
-    wb = sb["w_decay"].to_numpy() * sb["balls"].to_numpy()
-    nb, ncb, npb = len(sb), len(cb_keys), len(pb_keys)
+        m = sub[f"{ph}_balls"] > 0
+        if m.any():
+            b_players.append(sub["player"][m])
+            b_ctx.append(np.array([f"{c}_{y}_{ph}" for c, y in zip(sub["competition"][m], yrs[m])], dtype=object))
+            b_balls.append(sub[f"{ph}_balls"][m].astype(float))
+            b_runs.append(sub[f"{ph}_runs"][m].astype(float))
+            b_outs.append(sub[f"{ph}_dismissals"][m].astype(float))
+            b_wd.append(w_decay[m])
+            b_ipl.append(is_ipl_row[m])
+    sb_player = np.concatenate(b_players)
+    cb_keys, cb_i = np.unique(np.concatenate(b_ctx), return_inverse=True)
+    pb_keys, pb_i = np.unique(sb_player, return_inverse=True)
+    sb_balls = np.concatenate(b_balls)
+    wb = np.concatenate(b_wd) * sb_balls
+    nb, ncb, npb = len(sb_balls), len(cb_keys), len(pb_keys)
     xb = sp.hstack(
         [
             sp.csr_matrix((np.ones(nb), (np.arange(nb), cb_i)), shape=(nb, ncb)),
@@ -522,42 +633,37 @@ def _fit_context_ridge_ratings(
     ).tocsr()
     pen_b = np.r_[np.full(ncb, 1.0), np.full(npb, k_bat)]
     wb_diag = sp.diags(np.sqrt(wb))
-    yb = (sb["runs"].to_numpy() - 16.0 * sb["outs"].to_numpy()) / sb["balls"].to_numpy()
+    yb = (np.concatenate(b_runs) - 16.0 * np.concatenate(b_outs)) / sb_balls
     coef_b = lsqr(
         sp.vstack([wb_diag @ xb, sp.diags(np.sqrt(pen_b))]),
         np.r_[np.sqrt(wb) * yb, np.zeros(ncb + npb)],
         iter_lim=400,
     )[0]
     bat_vals = coef_b[ncb:]
-    ipl_b = sb["is_ipl"].to_numpy()
+    ipl_b = np.concatenate(b_ipl)
     bat_center = float(np.average(bat_vals[pb_i[ipl_b]], weights=wb[ipl_b])) if ipl_b.any() else 0.0
     bat_vals = bat_vals - bat_center
     bat_floor = min(float(np.percentile(bat_vals, 20)), -0.15) if len(bat_vals) else -0.15
     bat_map = {str(pid): float(v) for pid, v in zip(pb_keys, bat_vals)}
 
     # 2. Bowling runs saved above league-year-phase context (wicket bonus 16 runs).
-    bowl_parts = []
+    o_players, o_ctx, o_balls, o_conc, o_wkts, o_wd, o_ipl = [], [], [], [], [], [], []
     for ph in ("powerplay", "middle", "death"):
-        p_sub = sub[sub[f"{ph}_bowl_balls"] > 0]
-        if not p_sub.empty:
-            bowl_parts.append(
-                pd.DataFrame(
-                    {
-                        "player": p_sub["player"].to_numpy(),
-                        "ctx": (p_sub["competition"] + "_" + p_sub["yr"] + f"_{ph}").to_numpy(),
-                        "balls": p_sub[f"{ph}_bowl_balls"].to_numpy(dtype=float),
-                        "conceded": p_sub[f"{ph}_conceded"].to_numpy(dtype=float),
-                        "wickets": p_sub[f"{ph}_wickets"].to_numpy(dtype=float),
-                        "w_decay": p_sub["w_decay"].to_numpy(dtype=float),
-                        "is_ipl": (p_sub["competition"] == "IPL").to_numpy(),
-                    }
-                )
-            )
-    so = pd.concat(bowl_parts, ignore_index=True)
-    co_i, co_keys = pd.factorize(so["ctx"])
-    po_i, po_keys = pd.factorize(so["player"])
-    wo = so["w_decay"].to_numpy() * so["balls"].to_numpy()
-    no, nco, npo = len(so), len(co_keys), len(po_keys)
+        m = sub[f"{ph}_bowl_balls"] > 0
+        if m.any():
+            o_players.append(sub["player"][m])
+            o_ctx.append(np.array([f"{c}_{y}_{ph}" for c, y in zip(sub["competition"][m], yrs[m])], dtype=object))
+            o_balls.append(sub[f"{ph}_bowl_balls"][m].astype(float))
+            o_conc.append(sub[f"{ph}_conceded"][m].astype(float))
+            o_wkts.append(sub[f"{ph}_wickets"][m].astype(float))
+            o_wd.append(w_decay[m])
+            o_ipl.append(is_ipl_row[m])
+    so_player = np.concatenate(o_players)
+    co_keys, co_i = np.unique(np.concatenate(o_ctx), return_inverse=True)
+    po_keys, po_i = np.unique(so_player, return_inverse=True)
+    so_balls = np.concatenate(o_balls)
+    wo = np.concatenate(o_wd) * so_balls
+    no, nco, npo = len(so_balls), len(co_keys), len(po_keys)
     xo = sp.hstack(
         [
             sp.csr_matrix((np.ones(no), (np.arange(no), co_i)), shape=(no, nco)),
@@ -566,28 +672,30 @@ def _fit_context_ridge_ratings(
     ).tocsr()
     pen_o = np.r_[np.full(nco, 1.0), np.full(npo, k_bowl)]
     wo_diag = sp.diags(np.sqrt(wo))
-    yo = -(so["conceded"].to_numpy() - 16.0 * so["wickets"].to_numpy()) / so["balls"].to_numpy()
+    yo = -(np.concatenate(o_conc) - 16.0 * np.concatenate(o_wkts)) / so_balls
     coef_o = lsqr(
         sp.vstack([wo_diag @ xo, sp.diags(np.sqrt(pen_o))]),
         np.r_[np.sqrt(wo) * yo, np.zeros(nco + npo)],
         iter_lim=400,
     )[0]
     bowl_vals = coef_o[nco:]
-    ipl_o = so["is_ipl"].to_numpy()
+    ipl_o = np.concatenate(o_ipl)
     bowl_center = float(np.average(bowl_vals[po_i[ipl_o]], weights=wo[ipl_o])) if ipl_o.any() else 0.0
     bowl_vals = bowl_vals - bowl_center
     bowl_floor = min(float(np.percentile(bowl_vals, 20)), -0.15) if len(bowl_vals) else -0.15
     bowl_map = {str(pid): float(v) for pid, v in zip(po_keys, bowl_vals)}
 
     # 3. Recency-weighted workload rates (balls faced/bowled per match over last 900 days).
-    q = sub[sub["dt"] >= asof - pd.Timedelta(days=900)].copy()
-    q["qw"] = q["w_decay"] * np.where(q["competition"] == "IPL", 2.0, 1.0)
-    q["w_bat"] = q["balls"] * q["qw"]
-    q["w_bowl"] = q["bowl_balls"] * q["qw"]
-    nm = q.groupby("player").agg(mw=("qw", "sum"), w_bat=("w_bat", "sum"), w_bowl=("w_bowl", "sum"))
-    denom = np.maximum(1e-6, nm["mw"])
-    bpm_map = {str(pid): float(v) for pid, v in (nm["w_bat"] / denom).items()}
-    opm_map = {str(pid): float(v) for pid, v in (nm["w_bowl"] / denom).items()}
+    q_start = (asof - timedelta(days=900)).isoformat()
+    q_mask = sub["date"] >= q_start
+    qw = w_decay[q_mask] * np.where(is_ipl_row[q_mask], 2.0, 1.0)
+    q_pids, q_inv = np.unique(sub["player"][q_mask], return_inverse=True)
+    mw = np.bincount(q_inv, weights=qw)
+    w_bat = np.bincount(q_inv, weights=sub["balls"][q_mask] * qw)
+    w_bowl = np.bincount(q_inv, weights=sub["bowl_balls"][q_mask] * qw)
+    denom = np.maximum(1e-6, mw)
+    bpm_map = {str(pid): float(v) for pid, v in zip(q_pids, w_bat / denom)}
+    opm_map = {str(pid): float(v) for pid, v in zip(q_pids, w_bowl / denom)}
     return bat_map, bowl_map, bpm_map, opm_map, bat_floor, bowl_floor
 
 
@@ -680,44 +788,47 @@ def _cached_player_value_index(asof_str: str, history_version: str, extra_versio
     raw_bat, raw_bowl, bpm_map, opm_map, _, _ = _fit_context_ridge_ratings(df, asof_str)
 
     # Apply gentle, bounded league-tier calibration so IPL and global T20 ratings sit on one par scale.
-    sub = df[df["date"] <= asof_str].copy()
-    match_count = int(sub["id"].nunique())
-    asof = pd.Timestamp(asof_str)
-    sub["dt"] = pd.to_datetime(sub["date"])
-    sub = sub[sub["dt"] >= asof - pd.Timedelta(days=1500)].copy()
-    days = np.maximum(0.0, (asof - sub["dt"]).dt.days.to_numpy(dtype=float))
-    comp_w = sub["competition"].map(_COMP_WEIGHTS).fillna(0.55).to_numpy(dtype=float)
-    sub["w_decay"] = (0.5 ** (days / 600.0)) * comp_w
-    sub["tier_off"] = sub["competition"].map(_TIER_OFFSETS).fillna(0.0)
+    pre_mask = df["date"] <= asof_str
+    match_count = int(len(np.unique(df["id"][pre_mask])))
+    asof = date.fromisoformat(asof_str)
+    win_start = (asof - timedelta(days=1500)).isoformat()
+    sub = _slice_dict(df, pre_mask & (df["date"] >= win_start))
+    asof_ord = asof.toordinal()
+    days = np.array([max(0.0, float(asof_ord - date.fromisoformat(d).toordinal())) for d in sub["date"]], dtype=float)
+    comp_w = np.array([_COMP_WEIGHTS.get(str(c), 0.55) for c in sub["competition"]], dtype=float)
+    w_decay = (0.5 ** (days / 600.0)) * comp_w
+    tier_off = np.array([_TIER_OFFSETS.get(str(c), 0.0) for c in sub["competition"]], dtype=float)
 
-    sb = sub[sub["balls"] > 0].assign(
-        wb=lambda s: s["w_decay"] * s["balls"],
-        wb_off=lambda s: s["w_decay"] * s["balls"] * s["tier_off"],
-    )
-    bat_grp = sb.groupby("player").agg(raw=("balls", "sum"), wb=("wb", "sum"), wb_off=("wb_off", "sum"))
-    bat_raw_balls = {str(pid): int(r) for pid, r in bat_grp["raw"].items()}
+    bm = sub["balls"] > 0
+    bpids, binv = np.unique(sub["player"][bm], return_inverse=True)
+    b_raw = np.bincount(binv, weights=sub["balls"][bm]).astype(int)
+    b_wb = np.bincount(binv, weights=w_decay[bm] * sub["balls"][bm])
+    b_wbo = np.bincount(binv, weights=w_decay[bm] * sub["balls"][bm] * tier_off[bm])
+    bat_raw_balls = {str(p): int(r) for p, r in zip(bpids, b_raw)}
+    bat_wb_map = {str(p): (float(w), float(wo)) for p, w, wo in zip(bpids, b_wb, b_wbo)}
 
-    so = sub[sub["bowl_balls"] > 0].assign(
-        wo=lambda s: s["w_decay"] * s["bowl_balls"],
-        wo_off=lambda s: s["w_decay"] * s["bowl_balls"] * s["tier_off"],
-    )
-    bowl_grp = so.groupby("player").agg(raw=("bowl_balls", "sum"), wo=("wo", "sum"), wo_off=("wo_off", "sum"))
-    bowl_raw_balls = {str(pid): int(r) for pid, r in bowl_grp["raw"].items()}
+    om = sub["bowl_balls"] > 0
+    opids, oinv = np.unique(sub["player"][om], return_inverse=True)
+    o_raw = np.bincount(oinv, weights=sub["bowl_balls"][om]).astype(int)
+    o_wo = np.bincount(oinv, weights=w_decay[om] * sub["bowl_balls"][om])
+    o_woo = np.bincount(oinv, weights=w_decay[om] * sub["bowl_balls"][om] * tier_off[om])
+    bowl_raw_balls = {str(p): int(r) for p, r in zip(opids, o_raw)}
+    bowl_wo_map = {str(p): (float(w), float(wo)) for p, w, wo in zip(opids, o_wo, o_woo)}
 
     bat_map: dict[str, float] = {}
     for pid, val in raw_bat.items():
-        if pid in bat_grp.index and float(bat_grp.at[pid, "wb"]) > 0:
-            wb_val = float(bat_grp.at[pid, "wb"])
-            adj = (float(bat_grp.at[pid, "wb_off"]) / wb_val) * min(1.0, wb_val / 180.0)
+        wb_val, wb_off_val = bat_wb_map.get(pid, (0.0, 0.0))
+        if wb_val > 0:
+            adj = (wb_off_val / wb_val) * min(1.0, wb_val / 180.0)
             bat_map[pid] = float(val + adj)
         else:
             bat_map[pid] = float(val)
 
     bowl_map: dict[str, float] = {}
     for pid, val in raw_bowl.items():
-        if pid in bowl_grp.index and float(bowl_grp.at[pid, "wo"]) > 0:
-            wo_val = float(bowl_grp.at[pid, "wo"])
-            adj = (float(bowl_grp.at[pid, "wo_off"]) / wo_val) * min(1.0, wo_val / 180.0)
+        wo_val, wo_off_val = bowl_wo_map.get(pid, (0.0, 0.0))
+        if wo_val > 0:
+            adj = (wo_off_val / wo_val) * min(1.0, wo_val / 180.0)
             bowl_map[pid] = float(val + adj)
         else:
             bowl_map[pid] = float(val)
