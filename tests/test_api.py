@@ -1042,6 +1042,9 @@ async def test_manager_packs_and_assistant_scout_team_endpoints(client, monkeypa
 async def test_prediction_strength_endpoint_pre_auction_only(client):
     res = await client.get("/api/prediction/strength", params={"version": REVISED})
     assert res.status_code == 200
+    assert res.headers.get("x-frame-options") == "DENY"
+    assert res.headers.get("referrer-policy") == "no-referrer"
+    assert res.headers.get("x-content-type-options") == "nosniff"
     body = res.json()
     assert body["cutoff"] == REVISED
     assert len(body["teams"]) == 10

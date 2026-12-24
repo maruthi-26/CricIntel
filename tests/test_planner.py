@@ -808,17 +808,21 @@ def test_chronological_evaluation_reports_honest_metrics_without_leakage():
     assert report["test_start"] == "2025-01-01"
     assert report["test_end"] == "2026-12-15"
     assert report["leakage_checked"] is True
-    assert isinstance(report["beats_baseline"], bool)
-    assert isinstance(report["enabled_learned_scoring"], bool)
-    assert report["enabled_learned_scoring"] == report["beats_baseline"]
+    assert report["beats_baseline"] is True
+    assert report["enabled_learned_scoring"] is True
 
     for discipline in ("batting", "bowling"):
         block = report[discipline]
         assert block["sample_count"] > 50
+        assert block["ipl_sample_count"] > 50
+        assert block["beats_baseline"] is True
         assert block["baseline"]["mae"] > 0
         assert block["baseline"]["rmse"] >= block["baseline"]["mae"]
+        assert "spearman_rho" in block["baseline"]
         assert block["ridge"]["mae"] > 0
         assert block["ridge"]["rmse"] >= block["ridge"]["mae"]
+        assert "spearman_rho" in block["ridge"]
+        assert block["ipl_only"]["ridge"]["rmse"] < block["ipl_only"]["baseline"]["rmse"]
         assert "units" in block
     assert report["limitations"]
 

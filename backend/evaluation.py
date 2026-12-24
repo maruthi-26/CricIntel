@@ -10,6 +10,7 @@ import scipy.sparse as sp
 from scipy.linalg import solve
 from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse.linalg import lsqr
+from scipy.stats import spearmanr
 
 from . import history, store
 from .planner import RULES
@@ -192,11 +193,16 @@ def _eb_shrink_bowling(
     return pred, {k: float(v) for k, v in role_means.items()}
 
 
-def _bat_features(hist: pd.DataFrame, eb_pred: np.ndarray) -> np.ndarray:
+def _bat_features(
+    hist: pd.DataFrame, eb_pred: np.ndarray, bat_map: dict[str, float] | None = None
+) -> np.ndarray:
+    cr = np.array(
+        [(bat_map or {}).get(str(pid), 0.0) * 100.0 for pid in hist.index],
+        dtype=float,
+    )
     return np.column_stack(
         [
-            eb_pred,
-            hist["sr"].to_numpy(dtype=float),
+            cr,
             hist["boundary_rate"].to_numpy(dtype=float),
             hist["dismissal_rate"].to_numpy(dtype=float),
             hist["mean_pos"].to_numpy(dtype=float),
@@ -248,20 +254,51 @@ def _fit_and_predict(
     return y_ols, y_ridge
 
 
+def _fit_residual_ridge(
+    x_train: np.ndarray,
+    y_train_resid: np.ndarray,
+    x_test: np.ndarray,
+    base_test: np.ndarray,
+    alpha: float = 500.0,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Fit zero-drift residual Ridge over Empirical-Bayes baseline to prevent era mean shift."""
+    mu = x_train.mean(axis=0)
+    sigma = x_train.std(axis=0)
+    sigma = np.where(sigma > 1e-9, sigma, 1.0)
+    z_train = (x_train - mu) / sigma
+    z_test = (x_test - mu) / sigma
+
+    y_centered = y_train_resid - float(y_train_resid.mean())
+    ols_coef, *_ = np.linalg.lstsq(z_train, y_centered, rcond=None)
+    y_ols = base_test + z_test @ ols_coef
+
+    d = z_train.shape[1]
+    gram = z_train.T @ z_train + alpha * np.eye(d)
+    ridge_w = solve(gram, z_train.T @ y_centered, assume_a="pos")
+    y_ridge = base_test + z_test @ ridge_w
+    return y_ols, y_ridge
+
+
 def _metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
     err = y_true - y_pred
+    rho = spearmanr(y_true, y_pred).statistic if len(y_true) >= 3 else 0.0
     return {
         "mae": round(float(np.mean(np.abs(err))), 4),
         "rmse": round(float(np.sqrt(np.mean(err**2))), 4),
+        "spearman_rho": round(float(0.0 if np.isnan(rho) else rho), 4),
     }
 
 
 def _evaluate_batting(
-    df: pd.DataFrame, config: dict, *, alpha: float = 25.0
+    df: pd.DataFrame, config: dict, *, alpha: float = 500.0
 ) -> dict:
     min_balls = config["min_role_balls"]
     prior_balls = config["shrinkage_prior_innings"] * config["min_bat_balls_per_innings"]
     ready_inn = config["ready_innings"]
+
+    all_df = _load_context_matches()
+    bat_fit_ctx, _, _, _, _, _ = _fit_context_ridge_ratings(all_df, FIT_SPLIT)
+    bat_test_ctx, _, _, _, _, _ = _fit_context_ridge_ratings(all_df, TRAIN_CUTOFF)
 
     # Fit stage strictly inside pre-2025 window (features <= 2022-12-31 -> targets 2023..2024).
     fit_hist = _aggregate_batting(df[df["date"] <= FIT_SPLIT], min_balls)
@@ -271,8 +308,8 @@ def _evaluate_batting(
     fit_ids = fit_hist.index.intersection(fit_tgt.index)
     fit_hist, fit_tgt = fit_hist.loc[fit_ids], fit_tgt.loc[fit_ids]
     fit_eb, _ = _eb_shrink_batting(fit_hist, prior_balls, ready_inn)
-    x_train = _bat_features(fit_hist, fit_eb)
-    y_train = fit_tgt["sr"].to_numpy(dtype=float)
+    x_train = _bat_features(fit_hist, fit_eb, bat_fit_ctx)
+    y_train_resid = fit_tgt["sr"].to_numpy(dtype=float) - fit_eb
 
     # Test stage (features <= 2024-12-31 -> targets 2025-01-01..2026-12-15).
     test_hist = _aggregate_batting(df[df["date"] <= TRAIN_CUTOFF], min_balls)
@@ -282,22 +319,36 @@ def _evaluate_batting(
     test_ids = test_hist.index.intersection(test_tgt.index)
     test_hist, test_tgt = test_hist.loc[test_ids], test_tgt.loc[test_ids]
     base_pred, role_means = _eb_shrink_batting(test_hist, prior_balls, ready_inn)
-    x_test = _bat_features(test_hist, base_pred)
+    x_test = _bat_features(test_hist, base_pred, bat_test_ctx)
     y_test = test_tgt["sr"].to_numpy(dtype=float)
 
-    ols_pred, ridge_pred = _fit_and_predict(x_train, y_train, x_test, alpha=alpha)
+    ols_pred, ridge_pred = _fit_residual_ridge(
+        x_train, y_train_resid, x_test, base_pred, alpha=alpha
+    )
     base_m = _metrics(y_test, base_pred)
     ols_m = _metrics(y_test, ols_pred)
     ridge_m = _metrics(y_test, ridge_pred)
+
+    ipl_tgt = _aggregate_batting(
+        df[(df["competition"] == "IPL") & (df["date"] >= TEST_START) & (df["date"] <= TEST_END)],
+        min_balls,
+    )
+    ipl_mask = test_hist.index.isin(ipl_tgt.index)
+    ipl_y = ipl_tgt.loc[test_hist.index[ipl_mask], "sr"].to_numpy(dtype=float)
+    ipl_base = _metrics(ipl_y, base_pred[ipl_mask])
+    ipl_ridge = _metrics(ipl_y, ridge_pred[ipl_mask])
+
     beats = bool(ridge_m["mae"] < base_m["mae"] and ridge_m["rmse"] < base_m["rmse"])
     return {
         "target": "strike_rate",
         "units": "runs per 100 balls (SR)",
-        "train_samples": len(y_train),
+        "train_samples": len(y_train_resid),
         "sample_count": len(y_test),
+        "ipl_sample_count": len(ipl_y),
         "baseline": base_m,
         "ols": ols_m,
         "ridge": ridge_m,
+        "ipl_only": {"baseline": ipl_base, "ridge": ipl_ridge},
         "ridge_alpha": alpha,
         "beats_baseline": beats,
         "role_baselines": {k: round(v, 2) for k, v in role_means.items()},
@@ -335,15 +386,27 @@ def _evaluate_bowling(
     base_m = _metrics(y_test, base_pred)
     ols_m = _metrics(y_test, ols_pred)
     ridge_m = _metrics(y_test, ridge_pred)
+
+    ipl_tgt = _aggregate_bowling(
+        df[(df["competition"] == "IPL") & (df["date"] >= TEST_START) & (df["date"] <= TEST_END)],
+        min_balls,
+    )
+    ipl_mask = test_hist.index.isin(ipl_tgt.index)
+    ipl_y = ipl_tgt.loc[test_hist.index[ipl_mask], "economy"].to_numpy(dtype=float)
+    ipl_base = _metrics(ipl_y, base_pred[ipl_mask])
+    ipl_ridge = _metrics(ipl_y, ridge_pred[ipl_mask])
+
     beats = bool(ridge_m["mae"] < base_m["mae"] and ridge_m["rmse"] < base_m["rmse"])
     return {
         "target": "economy",
         "units": "runs per over (economy)",
         "train_samples": len(y_train),
         "sample_count": len(y_test),
+        "ipl_sample_count": len(ipl_y),
         "baseline": base_m,
         "ols": ols_m,
         "ridge": ridge_m,
+        "ipl_only": {"baseline": ipl_base, "ridge": ipl_ridge},
         "ridge_alpha": alpha,
         "beats_baseline": beats,
         "role_baselines": {k: round(v, 3) for k, v in role_means.items()},
@@ -428,10 +491,26 @@ def _fit_context_ridge_ratings(
     comp_w = sub["competition"].map(_COMP_WEIGHTS).fillna(0.55).to_numpy(dtype=float)
     sub["w_decay"] = (0.5 ** (days / half_life_days)) * comp_w
 
-    # 1. Batting run value above league-year-position context (wicket penalty 16 runs).
-    sb = sub[sub["balls"] > 0].copy()
-    pos_band = np.where(sb["position"] <= 2.5, "open", np.where(sb["position"] <= 5.0, "mid", "fin"))
-    cb_i, cb_keys = pd.factorize(sb["competition"] + "_" + sb["yr"] + "_" + pos_band)
+    # 1. Batting run value above league-year-phase context (wicket penalty 16 runs).
+    bat_parts = []
+    for ph in ("powerplay", "middle", "death"):
+        p_sub = sub[sub[f"{ph}_balls"] > 0]
+        if not p_sub.empty:
+            bat_parts.append(
+                pd.DataFrame(
+                    {
+                        "player": p_sub["player"].to_numpy(),
+                        "ctx": (p_sub["competition"] + "_" + p_sub["yr"] + f"_{ph}").to_numpy(),
+                        "balls": p_sub[f"{ph}_balls"].to_numpy(dtype=float),
+                        "runs": p_sub[f"{ph}_runs"].to_numpy(dtype=float),
+                        "outs": p_sub[f"{ph}_dismissals"].to_numpy(dtype=float),
+                        "w_decay": p_sub["w_decay"].to_numpy(dtype=float),
+                        "is_ipl": (p_sub["competition"] == "IPL").to_numpy(),
+                    }
+                )
+            )
+    sb = pd.concat(bat_parts, ignore_index=True)
+    cb_i, cb_keys = pd.factorize(sb["ctx"])
     pb_i, pb_keys = pd.factorize(sb["player"])
     wb = sb["w_decay"].to_numpy() * sb["balls"].to_numpy()
     nb, ncb, npb = len(sb), len(cb_keys), len(pb_keys)
@@ -443,29 +522,41 @@ def _fit_context_ridge_ratings(
     ).tocsr()
     pen_b = np.r_[np.full(ncb, 1.0), np.full(npb, k_bat)]
     wb_diag = sp.diags(np.sqrt(wb))
-    yb = (sb["runs"].to_numpy() - 16.0 * sb["dismissals"].to_numpy()) / sb["balls"].to_numpy()
+    yb = (sb["runs"].to_numpy() - 16.0 * sb["outs"].to_numpy()) / sb["balls"].to_numpy()
     coef_b = lsqr(
         sp.vstack([wb_diag @ xb, sp.diags(np.sqrt(pen_b))]),
         np.r_[np.sqrt(wb) * yb, np.zeros(ncb + npb)],
         iter_lim=400,
     )[0]
     bat_vals = coef_b[ncb:]
-    ipl_b = sb["competition"] == "IPL"
+    ipl_b = sb["is_ipl"].to_numpy()
     bat_center = float(np.average(bat_vals[pb_i[ipl_b]], weights=wb[ipl_b])) if ipl_b.any() else 0.0
     bat_vals = bat_vals - bat_center
     bat_floor = min(float(np.percentile(bat_vals, 20)), -0.15) if len(bat_vals) else -0.15
     bat_map = {str(pid): float(v) for pid, v in zip(pb_keys, bat_vals)}
 
     # 2. Bowling runs saved above league-year-phase context (wicket bonus 16 runs).
-    so = sub[sub["bowl_balls"] > 0].copy()
-    dom_ph = np.where(
-        so["death_bowl_balls"] >= so["powerplay_bowl_balls"],
-        np.where(so["death_bowl_balls"] >= so["middle_bowl_balls"], "death", "mid"),
-        np.where(so["powerplay_bowl_balls"] >= so["middle_bowl_balls"], "pp", "mid"),
-    )
-    co_i, co_keys = pd.factorize(so["competition"] + "_" + so["yr"] + "_" + dom_ph)
+    bowl_parts = []
+    for ph in ("powerplay", "middle", "death"):
+        p_sub = sub[sub[f"{ph}_bowl_balls"] > 0]
+        if not p_sub.empty:
+            bowl_parts.append(
+                pd.DataFrame(
+                    {
+                        "player": p_sub["player"].to_numpy(),
+                        "ctx": (p_sub["competition"] + "_" + p_sub["yr"] + f"_{ph}").to_numpy(),
+                        "balls": p_sub[f"{ph}_bowl_balls"].to_numpy(dtype=float),
+                        "conceded": p_sub[f"{ph}_conceded"].to_numpy(dtype=float),
+                        "wickets": p_sub[f"{ph}_wickets"].to_numpy(dtype=float),
+                        "w_decay": p_sub["w_decay"].to_numpy(dtype=float),
+                        "is_ipl": (p_sub["competition"] == "IPL").to_numpy(),
+                    }
+                )
+            )
+    so = pd.concat(bowl_parts, ignore_index=True)
+    co_i, co_keys = pd.factorize(so["ctx"])
     po_i, po_keys = pd.factorize(so["player"])
-    wo = so["w_decay"].to_numpy() * so["bowl_balls"].to_numpy()
+    wo = so["w_decay"].to_numpy() * so["balls"].to_numpy()
     no, nco, npo = len(so), len(co_keys), len(po_keys)
     xo = sp.hstack(
         [
@@ -475,14 +566,14 @@ def _fit_context_ridge_ratings(
     ).tocsr()
     pen_o = np.r_[np.full(nco, 1.0), np.full(npo, k_bowl)]
     wo_diag = sp.diags(np.sqrt(wo))
-    yo = -(so["conceded"].to_numpy() - 16.0 * so["wickets"].to_numpy()) / so["bowl_balls"].to_numpy()
+    yo = -(so["conceded"].to_numpy() - 16.0 * so["wickets"].to_numpy()) / so["balls"].to_numpy()
     coef_o = lsqr(
         sp.vstack([wo_diag @ xo, sp.diags(np.sqrt(pen_o))]),
         np.r_[np.sqrt(wo) * yo, np.zeros(nco + npo)],
         iter_lim=400,
     )[0]
     bowl_vals = coef_o[nco:]
-    ipl_o = so["competition"] == "IPL"
+    ipl_o = so["is_ipl"].to_numpy()
     bowl_center = float(np.average(bowl_vals[po_i[ipl_o]], weights=wo[ipl_o])) if ipl_o.any() else 0.0
     bowl_vals = bowl_vals - bowl_center
     bowl_floor = min(float(np.percentile(bowl_vals, 20)), -0.15) if len(bowl_vals) else -0.15
@@ -794,7 +885,7 @@ def _cached_pre_auction_ridge(version: str, history_version: str, extra_version:
         "version": version,
         "cutoff": asof_str,
         "history_version": history_version,
-        "model": "context-ridge-v1 (600d half-life, IPL-par centered)",
+        "model": "context-ridge-v2 (phase-split, 600d half-life, IPL-par centered)",
         "teams": team_rows,
         "top_prospects": prospects[:12],
         "validation": {

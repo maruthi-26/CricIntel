@@ -1018,6 +1018,49 @@ def _evaluate_needs_engine(
             )
             seen_spof_roles.add(ar_sub)
 
+    # Non-XI overseas specialist bowler check: if an overseas pace/spin spearhead sits outside
+    # the 4-overseas XI cap and the squad has no other Ready overseas option in that discipline,
+    # emit a backup need when overseas auction slots remain open.
+    if open_overseas > 0:
+        for starter in active_squad:
+            pid = starter["id"]
+            if pid in xi_ids or starter.get("overseas") is not True or starter.get("role") != "bowler":
+                continue
+            fam, _ = planner._family(starter)
+            if fam not in ("pace", "spin"):
+                continue
+            cap_score = readiness[pid].get(fam, {}).get("score") or 0.0
+            if readiness[pid].get(fam, {}).get("status") != "Ready" or cap_score < 65.0:
+                continue
+            os_disc_depth = [
+                p
+                for p in active_squad
+                if p.get("overseas") is True
+                and p.get("role") == "bowler"
+                and planner._family(p)[0] == fam
+                and readiness[p["id"]].get(fam, {}).get("status") == "Ready"
+            ]
+            if len(os_disc_depth) < 2 and fam not in seen_spof_roles:
+                _add_or_merge_need(
+                    raw_needs,
+                    {
+                        "id": f"backup-{pid}-{fam}",
+                        "role": fam,
+                        "rule": "backup",
+                        "reason": (
+                            f"Backup for {starter['name']}: sole Ready overseas {fam} bowler in squad "
+                            "(rotation/injury cover)"
+                        ),
+                        "origin": "overseas",
+                        "quantity": 1,
+                        "player": pid,
+                        "candidates": [],
+                        "priority": 2,
+                    },
+                    merge_same_role=True,
+                )
+                seen_spof_roles.add(fam)
+
     # Rule 4: Composition balance.
     # 4a. Vacant starting XI slots.
     vacant_counts: dict[str, int] = {}
@@ -1267,7 +1310,7 @@ def _evaluate_needs_engine(
             f"{open_slots} slots open ({open_overseas} overseas) · Safe bid ceiling ₹{walk_away} L · {len(ranked)} matching targets"
         )
 
-    # Round-robin selection across needs to respect coverage, per_need=3, candidate_limit=6, uncapped_ceiling=2.
+    # Round-robin selection across needs respecting per_need, candidate_limit, and uncapped_ceiling from planning-rules.json.
     # Needs that have zero capped alternatives get first claim on uncapped quota in pass 0.
     selected: dict[str, dict] = {}
     uncapped_used = 0
