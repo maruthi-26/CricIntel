@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from typing import Annotated, Literal
@@ -121,20 +122,23 @@ async def lifespan(_):
     yield
 
 
+_ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
+if os.environ.get("VERCEL"):
+    _ALLOWED_HOSTS.extend(["*.vercel.app", *(h for h in [os.environ.get("VERCEL_URL")] if h)])
+
 app = FastAPI(
     title="CricIntel", version="1.0", lifespan=lifespan, docs_url=None, redoc_url=None
 )
 app.add_middleware(GZipMiddleware, minimum_size=1500, compresslevel=3)
-app.add_middleware(
-    TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
-)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=_ALLOWED_HOSTS)
 
 
 @app.middleware("http")
 async def limits(request: Request, call_next):
     if request.method == "POST":
         origin = request.headers.get("origin")
-        if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":
+        proto = request.headers.get("x-forwarded-proto") or request.url.scheme
+        if origin and origin != f"{proto}://{request.headers.get('host')}":
             return JSONResponse({"detail": "Local requests only"}, 403)
         if request.headers.get("content-type", "").split(";")[0] != "application/json":
             return JSONResponse({"detail": "Expected JSON"}, 415)

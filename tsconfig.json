@@ -19,6 +19,6 @@
     "noUnusedParameters": true
   },
   "include": [
-    "src"
+    "frontend/src"
   ]
 }

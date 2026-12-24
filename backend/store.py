@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import sqlite3
 from contextlib import contextmanager
 from datetime import UTC, date, datetime, timedelta, timezone
@@ -22,7 +23,11 @@ from pydantic import (
 from . import history
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / ".local" / "cricintel.sqlite"
+DB = (
+    Path("/tmp/cricintel.sqlite")
+    if os.environ.get("VERCEL")
+    else ROOT / ".local" / "cricintel.sqlite"
+)
 DATA = ROOT / "data"
 IST = timezone(timedelta(hours=5, minutes=30))
 BASELINE = "2026-12-15"

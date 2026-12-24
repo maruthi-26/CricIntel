@@ -30,11 +30,12 @@ main[data-page='overview']::before {
   background-size: 100% 380px, 100% 380px, cover;
 }
 
-/* 2. Team Plan: faint top-down 22-yard pitch SVG (creases + stumps) */
+/* 2. Team Plan: faint top-down 22-yard pitch artwork */
 main[data-page='plan']::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 700' fill='none'%3E%3Cg stroke='%23086648' stroke-opacity='0.085' stroke-width='1.6'%3E%3Crect x='435' y='90' width='130' height='520' rx='6' fill='%23d8c9a8' fill-opacity='0.06'/%3E%3Cline x1='405' y1='140' x2='595' y2='140'/%3E%3Cline x1='405' y1='560' x2='595' y2='560'/%3E%3Cline x1='435' y1='115' x2='565' y2='115'/%3E%3Cline x1='435' y1='585' x2='565' y2='585'/%3E%3Cline x1='435' y1='105' x2='435' y2='155'/%3E%3Cline x1='565' y1='105' x2='565' y2='155'/%3E%3Cline x1='435' y1='545' x2='435' y2='595'/%3E%3Cline x1='565' y1='545' x2='565' y2='595'/%3E%3Ccircle cx='492' cy='115' r='2.5' fill='%23086648' fill-opacity='0.1'/%3E%3Ccircle cx='500' cy='115' r='2.5' fill='%23086648' fill-opacity='0.1'/%3E%3Ccircle cx='508' cy='115' r='2.5' fill='%23086648' fill-opacity='0.1'/%3E%3Ccircle cx='492' cy='585' r='2.5' fill='%23086648' fill-opacity='0.1'/%3E%3Ccircle cx='500' cy='585' r='2.5' fill='%23086648' fill-opacity='0.1'/%3E%3Ccircle cx='508' cy='585' r='2.5' fill='%23086648' fill-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url('./pitch-bg.jpg');
   background-position: center;
-  background-size: min(920px, 90%) auto;
+  background-size: cover;
+  opacity: 0.14;
 }
 
 /* 3. Playing XI: cricket field boundary + 30-yard oval background */
@@ -44,11 +45,12 @@ main[data-page='eleven']::before {
   background-size: min(760px, 85%) auto;
 }
 
-/* 4. Squad: dressing-room locker stripe accent drawn from selected team's colors (no logos) */
+/* 4. Squad: subtle dawn pavilion background artwork + team-color header */
 main[data-page='squad']::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none'%3E%3Cpath d='M0 0v120M60 0v120' stroke='%23112e27' stroke-opacity='0.055' stroke-width='1'/%3E%3Crect x='14' y='16' width='32' height='6' rx='3' fill='%23112e27' fill-opacity='0.06'/%3E%3Crect x='74' y='16' width='32' height='6' rx='3' fill='%23112e27' fill-opacity='0.06'/%3E%3C/svg%3E");
-  background-size: 120px 120px;
-  background-repeat: repeat;
+  background-image: url('./pavilion-bg.jpg');
+  background-position: center;
+  background-size: cover;
+  opacity: 0.14;
 }
 
 main[data-page='squad'] .brief {

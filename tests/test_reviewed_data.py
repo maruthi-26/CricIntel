@@ -28,16 +28,16 @@ def test_reviewed_register_matches_every_directory_entry():
 
 
 def test_every_portrait_has_an_identity_a_local_asset_and_a_license():
-    registry = json.loads((store.ROOT / "src/photos.json").read_text("utf-8"))
+    registry = json.loads((store.ROOT / "frontend/src/photos.json").read_text("utf-8"))
     roster = {p["id"]: p for p in store.bundled()[-1]["players"]}
-    credits = (store.ROOT / "PORTRAITS.md").read_text("utf-8").splitlines()
-    directory = store.ROOT / "public/players"
+    credits = (store.ROOT / "PRODUCTION_PLAN.md").read_text("utf-8").splitlines()
+    directory = store.ROOT / "frontend/public/players"
     assert len(registry) == len({p["file"] for p in registry.values()}) == 98
     assert {roster[k].get("team") for k in registry} == store.CODES | {None}
     assert sum(roster[k]["status"] == "Shortlisted" for k in registry) == 38
     for key, photo in registry.items():
         assert photo["file"].startswith("/players/" + key + ".")
-        path = (store.ROOT / "public" / photo["file"].lstrip("/")).resolve()
+        path = (store.ROOT / "frontend/public" / photo["file"].lstrip("/")).resolve()
         assert path.parent == directory.resolve()
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         assert photo["author"] and photo["license"]
